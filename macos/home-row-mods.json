@@ -2,86 +2,166 @@
   "title": "Cornix home row mods",
   "rules": [
     {
-      "description": "Home row mods on the built-in keyboard (pinkie ⌃, ring ⌥, middle ⌘, index ⇧ - same as the Cornix)",
+      "description": "Home row mods on the built-in keyboard (pinkie \u2303, ring \u2325, middle \u2318, index \u21e7 - same as the Cornix)",
       "manipulators": [
         {
           "type": "basic",
-          "from": { "key_code": "a" },
-          "to_if_alone": [{ "key_code": "a" }],
-          "to_if_held_down": [{ "key_code": "left_control" }],
+          "from": {
+            "key_code": "a"
+          },
+          "to_if_alone": [
+            {
+              "key_code": "a"
+            }
+          ],
+          "to_if_held_down": [
+            {
+              "key_code": "left_control"
+            }
+          ],
           "parameters": {
             "basic.to_if_alone_timeout_milliseconds": 200,
-            "basic.to_if_held_down_threshold_milliseconds": 200
+            "basic.to_if_held_down_threshold_milliseconds": 130
           }
         },
         {
           "type": "basic",
-          "from": { "key_code": "s" },
-          "to_if_alone": [{ "key_code": "s" }],
-          "to_if_held_down": [{ "key_code": "left_option" }],
+          "from": {
+            "key_code": "s"
+          },
+          "to_if_alone": [
+            {
+              "key_code": "s"
+            }
+          ],
+          "to_if_held_down": [
+            {
+              "key_code": "left_option"
+            }
+          ],
           "parameters": {
             "basic.to_if_alone_timeout_milliseconds": 200,
-            "basic.to_if_held_down_threshold_milliseconds": 200
+            "basic.to_if_held_down_threshold_milliseconds": 130
           }
         },
         {
           "type": "basic",
-          "from": { "key_code": "d" },
-          "to_if_alone": [{ "key_code": "d" }],
-          "to_if_held_down": [{ "key_code": "left_command" }],
+          "from": {
+            "key_code": "d"
+          },
+          "to_if_alone": [
+            {
+              "key_code": "d"
+            }
+          ],
+          "to_if_held_down": [
+            {
+              "key_code": "left_command"
+            }
+          ],
           "parameters": {
             "basic.to_if_alone_timeout_milliseconds": 200,
-            "basic.to_if_held_down_threshold_milliseconds": 200
+            "basic.to_if_held_down_threshold_milliseconds": 130
           }
         },
         {
           "type": "basic",
-          "from": { "key_code": "f" },
-          "to_if_alone": [{ "key_code": "f" }],
-          "to_if_held_down": [{ "key_code": "left_shift" }],
+          "from": {
+            "key_code": "f"
+          },
+          "to_if_alone": [
+            {
+              "key_code": "f"
+            }
+          ],
+          "to_if_held_down": [
+            {
+              "key_code": "left_shift"
+            }
+          ],
           "parameters": {
             "basic.to_if_alone_timeout_milliseconds": 200,
-            "basic.to_if_held_down_threshold_milliseconds": 200
+            "basic.to_if_held_down_threshold_milliseconds": 130
           }
         },
         {
           "type": "basic",
-          "from": { "key_code": "j" },
-          "to_if_alone": [{ "key_code": "j" }],
-          "to_if_held_down": [{ "key_code": "left_shift" }],
+          "from": {
+            "key_code": "j"
+          },
+          "to_if_alone": [
+            {
+              "key_code": "j"
+            }
+          ],
+          "to_if_held_down": [
+            {
+              "key_code": "left_shift"
+            }
+          ],
           "parameters": {
             "basic.to_if_alone_timeout_milliseconds": 200,
-            "basic.to_if_held_down_threshold_milliseconds": 200
+            "basic.to_if_held_down_threshold_milliseconds": 130
           }
         },
         {
           "type": "basic",
-          "from": { "key_code": "k" },
-          "to_if_alone": [{ "key_code": "k" }],
-          "to_if_held_down": [{ "key_code": "left_command" }],
+          "from": {
+            "key_code": "k"
+          },
+          "to_if_alone": [
+            {
+              "key_code": "k"
+            }
+          ],
+          "to_if_held_down": [
+            {
+              "key_code": "left_command"
+            }
+          ],
           "parameters": {
             "basic.to_if_alone_timeout_milliseconds": 200,
-            "basic.to_if_held_down_threshold_milliseconds": 200
+            "basic.to_if_held_down_threshold_milliseconds": 130
           }
         },
         {
           "type": "basic",
-          "from": { "key_code": "l" },
-          "to_if_alone": [{ "key_code": "l" }],
-          "to_if_held_down": [{ "key_code": "left_option" }],
+          "from": {
+            "key_code": "l"
+          },
+          "to_if_alone": [
+            {
+              "key_code": "l"
+            }
+          ],
+          "to_if_held_down": [
+            {
+              "key_code": "left_option"
+            }
+          ],
           "parameters": {
             "basic.to_if_alone_timeout_milliseconds": 200,
-            "basic.to_if_held_down_threshold_milliseconds": 200
+            "basic.to_if_held_down_threshold_milliseconds": 130
           }
         },
         {
           "type": "basic",
-          "from": { "key_code": "semicolon" },
-          "to_if_alone": [{ "key_code": "semicolon" }],
-          "to_if_held_down": [{ "key_code": "left_control" }],
+          "from": {
+            "key_code": "semicolon"
+          },
+          "to_if_alone": [
+            {
+              "key_code": "semicolon"
+            }
+          ],
+          "to_if_held_down": [
+            {
+              "key_code": "left_control"
+            }
+          ],
           "parameters": {
             "basic.to_if_alone_timeout_milliseconds": 200,
-            "basic.to_if_held_down_threshold_milliseconds": 200
+            "basic.to_if_held_down_threshold_milliseconds": 130
           }
         }
       ]
