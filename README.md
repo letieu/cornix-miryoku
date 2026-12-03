@@ -44,12 +44,29 @@ prints the whole layout as a keyboard picture without needing Vial.
 | `scripts/flash-uf2-raw.sh` | Flash a UF2 when macOS mounts the bootloader volume read-only |
 | `scripts/prepare-rollback.sh` | Collects the stock RMK UF2s + current `.vil` into a rollback folder |
 | `FLASHING.md` | Step-by-step flashing / recovery guide for both halves |
+| `macos/home-row-mods.json` | Karabiner-Elements rule: the same home-row mods on the MacBook's built-in keyboard |
+| `macos/install.sh` | Copies that rule into `~/.config/karabiner/assets/complex_modifications/` |
 | `config/west.yml` | Pulls in ZMK main, the Cornix board module, and miryoku_zmk |
 | `config/cornix.conf` | Kconfig for the halves - enables `CONFIG_ZMK_POINTING` so the MOUSE layer's `&mmv`/`&msc`/`&mkp` behaviors exist |
 | `config/cornix_dongle_adapter.conf` | Same for the dongle build (the dongle is the central that sends the mouse reports) |
 | `build.yaml` | Artifacts: left, right, dongle-left, dongle, settings-reset |
 | `firmware/` | Prebuilt UF2s tracked in git (+ `SHA256SUMS`, provenance in `firmware/README.md`) |
 | `config/cornix.conf` | Kconfig: pointing + ZMK Studio |
+
+## The MacBook's built-in keyboard
+
+The Cornix carries the home-row mods in firmware; the laptop's own keyboard gets
+them from Karabiner-Elements (`macos/home-row-mods.json`): `a s d f` = ⌃ ⌥ ⌘ ⇧ and
+`j k l ;` = ⇧ ⌘ ⌥ ⌃, 200 ms tap/hold boundary, letters on tap. Bare presses only -
+a real ⌘/⌥/⇧ held down passes the letter through untouched, so `⌘C` still works.
+
+```bash
+brew install --cask karabiner-elements   # needs your password (pkg installer)
+./macos/install.sh
+```
+
+Then *Karabiner-Elements → Complex Modifications → Add rule → "Cornix home row
+mods" → Enable*, and grant the Input Monitoring permission it asks for.
 
 ## Mapping notes
 
