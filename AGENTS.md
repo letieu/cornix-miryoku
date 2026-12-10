@@ -114,6 +114,11 @@ changes) and the human docs in `README.md`, `vial/README.md`.
   `config/cornix_*.conf`/`.overlay` LED files were removed for this reason.
 - Bluetooth: the `.vil`'s `USER00`-`USER02` are RMK custom keycodes; the generator
   maps them to `&bt BT_SEL 0/1/2` so profile switching works on ZMK.
+- Combos: `J+K` = `[`, `K+L` = `]` for neovim, base layer only, in the
+  `combos` node of `config/cornix.keymap` (positions 19/20/21, 30 ms
+  `timeout-ms`, `require-prior-idle-ms` 80 so fast typing bypasses the combo with
+  no added latency instead of buffering j/k/l). **ZMK only** - RMK does not
+  implement Vial combo get/set, so there is nothing to put in the `.vil`.
 - Split roles: the **left half is the central** and holds keymap + transform, so
   a mapping change only needs the left half reflashed. The dongle build is the
   central in a dongle setup.

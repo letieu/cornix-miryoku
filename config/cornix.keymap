@@ -152,6 +152,36 @@
       SENSOR_BINDINGS
     };
   };
+
+  // Brackets for neovim without holding the NUM layer: J+K = [ and K+L = ] on
+  // the base layer only (positions 19/20/21, Miryoku's home row).
+  //
+  // Combos buffer their member keys until timeout-ms expires, so keep it as low
+  // as a two-finger chord allows (30 ms) - that is the worst-case extra latency
+  // on j/k/l. require-prior-idle-ms drops the combo *instantly* when a key was
+  // typed less than 80 ms ago, so fast typing pays nothing at all; only a
+  // deliberate chord after a pause is delayed.
+  //
+  // No modifier risk: J/K/L are all &hmr with hold-trigger-key-positions on the
+  // left hand, so a right-hand-only pair can never resolve as Cmd/Alt - the
+  // combo cannot swallow a held modifier.
+  combos {
+    compatible = "zmk,combos";
+    combo_lbkt {
+      key-positions = <19 20>;            // J K
+      layers = <0>;
+      timeout-ms = <30>;
+      require-prior-idle-ms = <80>;
+      bindings = <&kp LBKT>;
+    };
+    combo_rbkt {
+      key-positions = <20 21>;            // K L
+      layers = <0>;
+      timeout-ms = <30>;
+      require-prior-idle-ms = <80>;
+      bindings = <&kp RBKT>;
+    };
+  };
 };
 
 // Layer-taps (thumbs): Miryoku's tap-preferred behaviour with the .vil timings.
