@@ -21,7 +21,7 @@ config and require a rebuild + USB flash.
   - Left center pair: `Esc`, `Space / NAV`
   - Right center pair: `Enter / SYM`, `Backspace / NUM`
 - **Tab = hold NAV (`Space`) + `I`**. Do not use `Ctrl+I` (Vim jump list).
-  On NAV, the left top-inner key is hold-only `&mo 5` for MOUSE; the right
+  MOUSE is tap Esc / hold on the left center thumb; on NAV the right
   home-row pinkie is tap Delete / hold FUN.
 - The other displaced functions stay on free layer keys: MOUSE right pinkie =
   middle-click, NUM left bottom-pinkie (`Z` spot)
@@ -29,7 +29,7 @@ config and require a rebuild + USB flash.
   from the layer thumb; `` ` ``/`~` sit at the Y spot).
 - **QWERTY** base layer is the default, with the shared 34-key header in
   `config/includes/miryoku_keys.h`. Keep layer numbering:
-  `0 BASE, 1 EXTRA, 2 TAP, 3 NAV, 4 MOUSE, 5 NUM, 6 SYM, 7 FUN` (no BUTTON/MEDIA layers; `Z`/`/` plain, `Esc` plain).
+  `0 BASE, 1 EXTRA, 2 TAP, 3 NAV, 4 MOUSE, 5 NUM, 6 SYM, 7 FUN` (no BUTTON/MEDIA layers; `Z`/`/` plain).
 - **Empty main columns on Cornix are the outermost ones** (col 0 each half).
   Do not move the holes toward the center.
 - **Cmd and Ctrl are swapped**: left home row Ctrl/Alt/Cmd/Shift, right mirrored.

@@ -163,15 +163,15 @@ EFFECTIVE=parse_layers()
 ACTIVE_THUMBS={(3,4),(3,5),(7,5),(7,4)}
 DISABLED_THUMBS={(3,3),(7,3)}
 MOVED={
- 'NAV':{(0,5),(4,3),(5,1)},
+ 'NAV':{(4,3),(5,1)},
  'MOUSE':{(5,1)},
  'NUM':{(2,1)},
  'SYM':{(2,1)},
 }
 PANELS=[
  ('BASE','default layer'),
- ('NAV','hold Space  ·  I = Tab  ·  top-inner = MOUSE  ·  pinkie = Del/FUN'),
- ('MOUSE','hold Space, then hold the left top-inner key'),
+ ('NAV','hold Space  ·  I = Tab  ·  pinkie = Del/FUN'),
+ ('MOUSE','hold Esc thumb'),
  ('NUM','hold Backspace'),
  ('SYM','hold Enter'),
  ('FUN','hold Space, then hold the right pinkie key'),
@@ -293,10 +293,10 @@ def guide_card(x,y,w,h):
     x0=x+48
     out.append(f'<rect x="{x+30}" y="{y+24}" width="8" height="42" rx="4" fill="#111827"/>')
     out.append(f'<text x="{x+52}" y="{y+57}" class="gtitle">START HERE</text>')
-    out.append(f'<text x="{x+340}" y="{y+55}" class="psub">two thumbs per side · no thumb chords · Esc is one direct tap</text>')
+    out.append(f'<text x="{x+340}" y="{y+55}" class="psub">two thumbs per side · no thumb chords · Esc tap / MOUSE hold</text>')
     # left: hold map
     out.append(f'<text x="{x0}" y="{y+140}" class="gh">Hold a thumb for its layer</text>')
-    boxes=[('Esc','direct','#64748B'),('Space','NAV','#2563EB'),('Enter','SYM','#059669'),('Bksp','NUM','#D97706')]
+    boxes=[('Esc','MOUSE','#0891B2'),('Space','NAV','#2563EB'),('Enter','SYM','#059669'),('Bksp','NUM','#D97706')]
     bw,bh=322,70
     for i,(key,lay,col) in enumerate(boxes):
         bx=x0+(i%2)*(bw+22); by=y+166+(i//2)*(bh+18)
@@ -308,7 +308,7 @@ def guide_card(x,y,w,h):
         out.append(f'<rect x="{bx+205}" y="{by+16}" width="104" height="38" rx="19" fill="{col}"/>')
         out.append(f'<text x="{bx+257}" y="{by+42}" class="pillwhite">{lay}</text>')
     # left footer lines
-    out.append(f'<text x="{x0}" y="{y+360}" class="note"><tspan class="notelead">Vim:</tspan> Esc is one direct tap on the left center thumb.</text>')
+    out.append(f'<text x="{x0}" y="{y+360}" class="note"><tspan class="notelead">Vim:</tspan> tap Esc thumb to exit insert; hold it for MOUSE.</text>')
     out.append(f'<text x="{x0}" y="{y+398}" class="note"><tspan class="notelead">Tab:</tspan> hold NAV (Space) + I.</text>')
     out.append(f'<text x="{x0}" y="{y+436}" class="note"><tspan class="notelead">Neovim brackets:</tspan> J+K = [   ·   K+L = ]</text>')
     # right inset
@@ -317,7 +317,6 @@ def guide_card(x,y,w,h):
     out.append(f'<text x="{rx+28}" y="{y+158}" class="gh2">Hold Space (NAV), then press:</text>')
     rows=[
       ('I key','right top row','→ <tspan class="rbold">Tab</tspan>','#1F2937'),
-      ('Left top-inner key','the T key spot','hold <tspan class="rbold" fill="#0891B2">MOUSE</tspan>','#0891B2'),
       ("Right pinkie key","the ' key spot",'tap <tspan class="rbold">Del</tspan>  ·  hold <tspan class="rbold" fill="#E11D48">FUN</tspan>','#E11D48'),
     ]
     yy=y+203
@@ -326,7 +325,7 @@ def guide_card(x,y,w,h):
         out.append(f'<text x="{rx+58}" y="{yy}" class="rline"><tspan class="rbold">{main}</tspan>  <tspan class="rdim">({spot})</tspan></text>')
         out.append(f'<text x="{rx+58}" y="{yy+31}" class="rsub">{sub}</text>')
         yy+=78
-    out.append(f'<text x="{rx+28}" y="{y+448}" class="rsmall">MOUSE and FUN stay active while held; release to return.</text>')
+    out.append(f'<text x="{rx+28}" y="{y+448}" class="rsmall">MOUSE = hold Esc thumb (left center). FUN stays active while held.</text>')
     # legend divider
     out.append(f'<line x1="{x0}" y1="{y+548}" x2="{x+w-48}" y2="{y+548}" stroke="#D8D4CA" stroke-width="2"/>')
     # legend items

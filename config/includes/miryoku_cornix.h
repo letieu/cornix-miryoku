@@ -4,7 +4,7 @@
 // Comfortable Esc-first layout: Esc + Space/NAV sit on the two center
 // left thumbs, Enter/SYM + Backspace/NUM on the two center right thumbs.
 // The outermost thumb key on each half is disabled. Tab = hold NAV + I;
-// MOUSE is held from the NAV top-inner key. There are no thumb chords.
+// MOUSE is held from the Esc thumb. There are no thumb chords.
 //
 // Binding order is the ZMK transform order from
 // boards/jzf/cornix/cornix-layouts.dtsi (layout_50, 50 positions):

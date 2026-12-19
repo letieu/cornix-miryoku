@@ -10,7 +10,7 @@
   &kp H, &hmr LSFT J, &hmr LGUI K, &hmr LALT L, &hmr LCTL SQT,            \
   &kp Z, &hmr RALT X, &kp C, &kp V, &kp B,                              \
   &kp N, &kp M, &kp COMMA, &hmr RALT DOT, &kp SLASH,                    \
-  &none, &none, &kp ESC, &lt 3 SPACE, &lt 4 TAB,                        \
+  &none, &none, &lt 4 ESC, &lt 3 SPACE, &lt 4 TAB,                        \
   &lt 6 RET, &lt 5 BSPC, &lt 7 DEL, &none, &none,                         \
   &kp LG(LS(N4)), &none, &none, &none, &none,                             \
   &none, &kp C_MUTE, &mkp MB3, &kp LA(Z), &ind_bat,                       \
@@ -43,7 +43,7 @@
   &ind_con, &none, &none, &none                                           
 
 #define MIRYOKU_LAYER_NAV \
-  &bootloader, &to 2, &to 1, &to 0, &mo 4,                            \
+  &bootloader, &to 2, &to 1, &to 0, &none,                            \
   &kp LG(LS(Z)), &kp LG(V), &kp TAB, &kp LG(X), &kp LG(Z),              \
   &kp LCTL, &kp LALT, &kp LGUI, &kp LSFT, &kp LG(LBKT),                   \
   &kp LEFT, &kp DOWN, &kp UP, &kp RIGHT, &lt 7 DEL,                       \

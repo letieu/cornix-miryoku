@@ -71,7 +71,7 @@ Settings** in Studio to return to the compiled keymap.
 - BASE: QWERTY letters; home-row mods; center-left thumbs = Esc / Space;
   center-right thumbs = Enter / Backspace; outer thumb keys off.
 - Hold **Space (NAV)** + **I** → Tab.
-- Hold **Space (NAV)** + left top-inner key → MOUSE layer.
+- Hold **Esc** thumb → MOUSE layer (tap = Esc).
 - Hold **Space (NAV)** + right home-row pinkie → Delete (hold → FUN).
 - Hold **Enter** → SYM; hold **Backspace** → NUM.
 

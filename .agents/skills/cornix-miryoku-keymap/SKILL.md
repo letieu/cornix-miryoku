@@ -31,10 +31,10 @@ built `.uf2` files.
 - **Cornix center four thumbs only**: positions 42/43 = Esc/Space (outer then
   inner of the two active left thumbs), 44/45 = Enter/Backspace; positions 41
   and 46 are `&none`. The two outer thumb keys are disabled.
-- Thumb functions: `Esc` plain; `Space` tap / `NAV` hold;
+- Thumb functions: `Esc` tap / `MOUSE` hold; `Space` tap / `NAV` hold;
   `Enter` tap / `SYM` hold; `Bksp` tap / `NUM` hold. **No same-hand thumb chords.**
 - **Tab = hold NAV (`Space`) + `I`**. Never map Ctrl+I as Tab (Vim jump list).
-- On NAV, the left top-inner key is hold-only `&mo 5` for MOUSE; right home-row
+- MOUSE = hold the Esc thumb (tap Esc); on NAV, right home-row
   pinkie is tap Delete / hold FUN.
 - Composite/hand edits: BASE `(0,0)=SGUI(KC_4)` screenshot, `(3,0)=LALT(KC_Z)`;
   NAV/MOUSE left inner-index `(1,5)`/`(2,5)` = `LGUI(KC_LBRC/RBRC)` back/forward;
@@ -59,7 +59,7 @@ built `.uf2` files.
 ## Workflow for edits
 
 1. Edit the relevant `config/includes/` or wrapper file. Keep layer numbers
-   unchanged: `0 BASE, 1 EXTRA, 2 TAP, 3 NAV, 4 MOUSE, 5 NUM, 6 SYM, 7 FUN` (no BUTTON/MEDIA layers; `Z`/`/`/`Esc` plain).
+   unchanged: `0 BASE, 1 EXTRA, 2 TAP, 3 NAV, 4 MOUSE, 5 NUM, 6 SYM, 7 FUN` (no BUTTON/MEDIA layers; `Z`/`/` plain).
  2. If the logical 34-key core changed, update both `miryoku_cornix.h` and
    `miryoku_sweep.h` as needed; Cornix active thumb positions are 42–45.
 3. Rebuild both central targets:

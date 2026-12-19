@@ -16,7 +16,7 @@ and the Cornix mapping: `python3 scripts/render_cheatsheet.py`.*
 
 | Key | Tap | Hold |
 |---|---|---|
-| Left center thumb 1 | **Esc** | — (plain key) |
+| Left center thumb 1 | **Esc** | **MOUSE** |
 | Left center thumb 2 | **Space** | **NAV** |
 | Right center thumb 1 | **Enter** | **SYM** |
 | Right center thumb 2 | **Backspace** | **NUM** |
@@ -30,7 +30,6 @@ Hold **Space** (`NAV`) and press:
 | While holding NAV | Result |
 |---|---|
 | **I** (right top row) | **Tab** |
-| left top-inner key (the `T` spot) | hold for **MOUSE** |
 | right home-row pinkie (the `'` spot) | tap **Delete**, hold **FUN** |
 
 `Tab` is intentionally only on `NAV + I` (not `Ctrl+I`, which is a Vim jump).
@@ -103,7 +102,7 @@ keys) are outside the shared 34-key core and therefore do not exist on the Sweep
 
 On **NAV** and **MOUSE**, the free left inner-index cells are `Cmd+[` = back and
 `Cmd+]` = forward. With NAV active (hold Space), use the left inner-index finger;
-for MOUSE, hold NAV then hold the left top-inner key first.
+MOUSE is on the Esc thumb (hold it).
 
 ## Mouse keys
 
@@ -121,8 +120,7 @@ Speed and ramp are configured in `config/includes/miryoku.keymap`:
 | `&msc acceleration-exponent` | **0** (constant; no ramp so short taps scroll) |
 | `&msc delay-ms` | **0** |
 
-`MOUSE` is entered by holding **Space/NAV** then holding the left top-inner key
-(`&mo 5` on the NAV layer). Mouse buttons: left/right/middle on the center and
+`MOUSE` is entered by holding the **Esc** thumb (tap = Esc, hold = MOUSE). Mouse buttons: left/right/middle on the center and
 right keys as shown in the cheat sheet (`L`, `R`, `M`).
 
 ## Home-row mods: timeless configuration
