@@ -16,8 +16,8 @@ and the Cornix mapping: `python3 scripts/render_cheatsheet.py`.*
 
 | Key | Tap | Hold |
 |---|---|---|
-| Left center thumb 1 (outer) | **Esc** | **MOUSE** |
-| Left center thumb 2 (center) | **Space** | **NAV** |
+| Left center thumb 1 (outer) | **Esc** | **NAV** |
+| Left center thumb 2 (center) | **Space** | **MOUSE** |
 | Right center thumb 1 | **Enter** | **SYM** |
 | Right center thumb 2 | **Backspace** | **NUM** |
 
@@ -78,7 +78,7 @@ Base-layer combos for Neovim: **J+K = `[`** and **K+L = `]`**.
 Both boards use **3×5 columns per hand + 2 thumb keys per side**:
 
 ```
-left:  Esc / MOUSE    Space / NAV      right:  Enter / SYM    Backspace / NUM
+left:  Esc / NAV      Space / MOUSE    right:  Enter / SYM    Backspace / NUM
 ```
 
 - Cornix: the two **center** thumb keys on each hand are active (positions 42–45);
@@ -102,7 +102,7 @@ keys) are outside the shared 34-key core and therefore do not exist on the Sweep
 
 On **NAV** and **MOUSE**, the free left inner-index cells are `Cmd+[` = back and
 `Cmd+]` = forward. With NAV active (hold Space), use the left inner-index finger;
-MOUSE is on the Esc thumb (hold it).
+MOUSE is on the Space thumb (hold it).
 
 ## Mouse keys
 
@@ -120,7 +120,7 @@ Speed and ramp are configured in `config/includes/miryoku.keymap`:
 | `&msc acceleration-exponent` | **0** (constant; no ramp so short taps scroll) |
 | `&msc delay-ms` | **0** |
 
-`MOUSE` is entered by holding the **Esc** thumb (tap = Esc, hold = MOUSE). Mouse buttons: left/right/middle on the center and
+`MOUSE` is entered by holding the **Space** thumb (tap = Space, hold = MOUSE). Mouse buttons: left/right/middle on the center and
 right keys as shown in the cheat sheet (`L`, `R`, `M`).
 
 ## Home-row mods: timeless configuration
