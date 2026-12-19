@@ -45,8 +45,9 @@ Hold **Space** (`NAV`) and press:
 | NAV + MOUSE | left inner-index home/bottom | `⌘[` back / `⌘]` forward |
 | MOUSE | right home-row pinkie | middle-click (`M3`) |
 | MEDIA | right top-inner key | Mute |
-| NUM | right top-inner key | Minus |
-| SYM | right top-inner key | Underscore |
+| NUM | left bottom-pinkie key (the `Z` spot) | Minus |
+| SYM | left bottom-pinkie key (the `Z` spot) | Underscore |
+| NUM / SYM | Y key (top row, innermost right) | `` ` `` / `~` |
 | FUN | outer-left column | Bluetooth profiles `BT0` / `BT1` / `BT2` |
 
 Base-layer combos for Neovim: **J+K = `[`** and **K+L = `]`**.

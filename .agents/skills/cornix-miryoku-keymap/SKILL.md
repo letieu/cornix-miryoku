@@ -41,8 +41,10 @@ built `.uf2` files.
   MOUSE top row right = `LCTL(KC_LEFT/UP/DOWN/RIGHT)` and scroll direction
   flipped; MEDIA RGB slots `&none`; FUN outer-left = `&bt BT_SEL 0/1/2`; left
   palm = `&ind_bat` / `&ind_con`. Relocated thumb functions: NAV `(5,1)` Del/FUN,
-  MOUSE `(5,1)` `&mkp MB3`, MEDIA/NUM/SYM right top-inner `(4,5)` = Mute/Min us/
-  Underscore. (No dedicated FUN Tab; Tab is NAV+I.)
+  MOUSE `(5,1)` `&mkp MB3`, MEDIA right top-inner `(4,5)` = Mute, NUM/SYM left
+  bottom-pinkie `(2,1)` (`Z` spot) = Minus/Underscore (opposite hand from the
+  layer thumb;
+  `` ` ``/`~` at the Y spot). (No dedicated FUN Tab; Tab is NAV+I.)
 - Cornix empty main columns are the **outermost** columns (col 0 each half).
 - Cmd/Ctrl swapped on home row: left `LCTL, LALT, LGUI, LSFT`, right mirrored.
 - Timeless HRMs (`hml`/`hmr`): balanced, 280 ms, quick-tap 175, prior-idle 150,

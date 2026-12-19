@@ -24,8 +24,9 @@ config and require a rebuild + USB flash.
   On NAV, the left top-inner key is hold-only `&mo 5` for MOUSE; the right
   home-row pinkie is tap Delete / hold FUN.
 - The other displaced functions stay on free layer keys: MOUSE right pinkie =
-  middle-click, MEDIA right top-inner = Mute, NUM right top-inner = Minus,
-  SYM right top-inner = Underscore.
+  middle-click, MEDIA right top-inner = Mute, NUM left bottom-pinkie (`Z` spot)
+  = Minus, SYM left bottom-pinkie = Underscore (pressed with the opposite hand
+  from the layer thumb; `` ` ``/`~` sit at the Y spot).
 - **QWERTY** base layer is the default, with the shared 34-key header in
   `config/includes/miryoku_keys.h`. Keep layer numbering:
   `0 BASE, 1 EXTRA, 2 TAP, 3 BUTTON, 4 NAV, 5 MOUSE, 6 MEDIA, 7 NUM, 8 SYM, 9 FUN`.

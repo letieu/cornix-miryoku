@@ -96,10 +96,10 @@
 
 #define MIRYOKU_LAYER_NUM \
   &kp LBKT, &kp N7, &kp N8, &kp N9, &kp RBKT,                             \
-  &kp MINUS, &to 0, &to 1, &to 2, &bootloader,                            \
+  &kp GRAVE, &to 0, &to 1, &to 2, &bootloader,                            \
   &kp SEMI, &kp N4, &kp N5, &kp N6, &kp EQUAL,                            \
   &none, &kp LSFT, &kp LGUI, &kp LALT, &kp LCTL,                          \
-  &kp GRAVE, &kp N1, &kp N2, &kp N3, &kp BSLH,                            \
+  &kp MINUS, &kp N1, &kp N2, &kp N3, &kp BSLH,                            \
   &none, &to 7, &to 4, &kp RALT, &none,                                   \
   &none, &none, &kp DOT, &kp N0, &kp MINUS,                               \
   &none, &none, &none, &none, &none,                                      \
@@ -109,10 +109,10 @@
 
 #define MIRYOKU_LAYER_SYM \
   &kp LBRC, &kp LS(N7), &kp LS(N8), &kp LS(N9), &kp RBRC,                 \
-  &kp LS(MINUS), &to 0, &to 1, &to 2, &bootloader,                        \
+  &kp LS(GRAVE), &to 0, &to 1, &to 2, &bootloader,                        \
   &kp LS(SEMI), &kp LS(N4), &kp LS(N5), &kp LS(N6), &kp LS(EQUAL),        \
   &none, &kp LSFT, &kp LGUI, &kp LALT, &kp LCTL,                          \
-  &kp LS(GRAVE), &kp LS(N1), &kp LS(N2), &kp LS(N3), &kp LS(BSLH),        \
+  &kp LS(MINUS), &kp LS(N1), &kp LS(N2), &kp LS(N3), &kp LS(BSLH),        \
   &none, &to 8, &to 5, &kp RALT, &none,                                   \
   &none, &none, &kp LS(N9), &kp LS(N0), &kp LS(MINUS),                    \
   &none, &none, &none, &none, &none,                                      \
