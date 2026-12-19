@@ -1,47 +1,60 @@
-# Cornix hardware ↔ Vial grid
+# Cornix hardware and ZMK physical layout
 
-50 keys: per half 3 main rows × 6 columns (36), a bottom row of 3 "palm" keys +
-3 thumb keys (12), plus 2 inner keys, and 2 encoders (4 rotation slots).
+50 keys: per half 3 main rows × 6 columns (36), a bottom row of 3 palm keys
++ 3 thumb keys (12), plus 2 center inner keys, and 2 encoders.
 
-## Vial grid (8 rows × 7 columns)
+## ZMK `layout_50` transform order (50 positions)
 
-The firmware's `vial.json` declares `matrix: {rows: 8, cols: 7}`. Rows 0–3 are
-the **left** half, rows 4–7 the **right** half. Only these cells exist; every
-other cell is `-1` in a `.vil`:
+ZMK binding order runs left to right, top to bottom on the physical desk layout:
 
 ```
-left  (cols 0..5, outer -> inner)                 right (cols 0..5, outer -> inner)
-r0  (0,0) (0,1) (0,2) (0,3) (0,4) (0,5)     r4  (4,0) (4,1) (4,2) (4,3) (4,4) (4,5)
-r1  (1,0) … (1,5)        home row           r5  (5,0) … (5,5)  +  (5,6) inner key
-r2  (2,0) … (2,5)  + (2,6) inner key        r6  (6,0) … (6,5)
-r3  palm palm palm | thumb thumb thumb      r7  palm palm palm | thumb thumb thumb
+left  row0 outer→inner (0..5)       right row0 inner→outer (6..11)
+left  row1 outer→inner (12..17)     right row1 inner→outer (18..23)
+left  row2 outer→inner (24..29)     center inner keys (30,31)   right row2 inner→outer (32..37)
+left  palms (38..40)  left thumbs (41..43)  right thumbs (44..46)  right palms (47..49)
 ```
 
-- Column 6 exists **only** at `(2,6)` and `(5,6)`; in the shipped layout those
-  are the two **encoder push buttons** (`KC_MUTE`, `KC_BTN3`).
-- Thumbs are always columns 3,4,5 of rows 3 and 7 (row 3: columns 3→5 run
-  inner-ward, outer key first; row 7: column 5 is the innermost).
-- `(3,0)(3,1)(3,2)` and `(7,0)(7,1)(7,2)` are the palm keys — free real estate.
+Cornix row,col shorthand used in issue notes:
+
+```
+row0 (0,0..5)   row4 right (4,0..5)
+row1 (1,0..5)   row5 right (5,0..5) + (5,6) inner key
+row2 (2,0..5) + (2,6) inner key   row6 right (6,0..5)
+row3 palms (3,0..2) + thumbs (3,3..5)   row7 thumbs (7,3..5) + palms (7,0..2)
+```
+
+- Thumb fan physical left→right: left `(3,3)` outermost, `(3,4)` middle,
+  `(3,5)` innermost; right `(7,5)` innermost, `(7,4)` middle, `(7,3)` outermost.
+- The two center inner keys `(2,6)` and `(5,6)` are the encoder push buttons.
+- Columns 0 on each half are the outermost pinkie columns; the Miryoku 34-key
+  core leaves **both outer columns empty** and uses columns 1–5 per hand.
+
+## Current thumb selection
+
+Shared 34-key core uses two thumb keys per side (K-order `K32,K33` left;
+`K35,K36` right). On Cornix they map to the **center four**:
+
+- left thumbs active: `(3,4)` = K32 Esc/MEDIA, `(3,5)` = K33 Space/NAV
+- right thumbs active: `(7,5)` = K35 Enter/SYM, `(7,4)` = K36 Backspace/NUM
+- disabled (`&none`): `(3,3)` and `(7,3)` — the two outermost thumb keys
+
+On Sweep/Cradio, the same K32/K33/K35/K36 bind to its two thumb keys per side.
 
 ## Fingers
 
-Left: col0 pinkie, 1 ring, 2 middle, 3 index, 4 inner-index, 5 inner-middle.
-Right is mirrored: col0 pinkie (outermost), 1 ring, 2 middle, 3 index,
-4 inner-index, 5 inner-middle.
+Left col1 pinkie, 2 ring, 3 middle, 4 index, 5 inner-index.
+Right mirrored: col1 pinkie (outermost active), 2 ring, 3 middle, 4 index,
+5 inner-index. Col0 outer pinkie column is unused on both halves.
 
-Miryoku needs 5 columns per hand, so one is left empty. **Shipped choice: the
-outermost column (col 0 of each half) is empty**, i.e. `--drop outer`, so the
-middle of the board stays fully used. Upstream Miryoku instead empties the
-innermost columns (`--drop inner`); the user rejected that variant.
-
-## Physical sanity check with the user
+## Physical sanity picture (base layer)
 
 ```
     ·  Q  W  E  R  T     Y  U  I  O  P  ·
     · ⌃A ⌥S ⌘D ⇧F G     H ⇧J ⌘K ⌥L ⌃' ·
     · LT3(Z) ⌥X C V B    N M , ⌥(.) LT3(/) ·
-       · · · Esc SPC TAB   ENT BSP ⌫ · · ·
+      ⌥Z BAT LINK  Esc  Spc  off    Enter Bksp off    · · ·
 ```
 
-If the user says a column "in the middle" is dead, they are looking at a
-`--drop inner` file by mistake.
+(Left thumb `Esc` is `(3,4)` and `Space` `(3,5)`; `(3,3)` off. Right `Enter`
+`(7,5)`, `Bksp` `(7,4)`, `(7,3)` off. `Space/NAV + I` = Tab; `Space/NAV` +
+left top-inner = hold MOUSE; `Space/NAV` + right pinkie = Del tap / FUN hold.)

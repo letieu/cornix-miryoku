@@ -5,7 +5,7 @@ build/
 *.hex
 *.bin
 
-# vendor firmware collected by scripts/prepare-rollback.sh - not ours to publish
+# local recovery backups - not published
 firmware/rollback/
 
 # west workspace leftovers if someone builds in-tree

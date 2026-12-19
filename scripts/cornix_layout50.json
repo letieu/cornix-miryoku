@@ -1,5 +1,5 @@
 {
- "_source": "zmk-keyboard-cornix/boards/jzf/cornix/metadata/cornix_qmk.json (LAYOUT_50), Apache-2.0, (c) hitsmaxft - vendored geometry only, so scripts/render_board.py works standalone",
+ "_source": "zmk-keyboard-cornix boards/jzf/cornix (LAYOUT_50 geometry), Apache-2.0, (c) hitsmaxft - vendored geometry only, so scripts/render_board.py works standalone",
  "_note": "x/y in key units; r/rx/ry = KLE rotation (deg) and its pivot; m = switch matrix position (row,col)",
  "unit_keys": [
   {

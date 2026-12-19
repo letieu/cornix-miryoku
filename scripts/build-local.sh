@@ -8,7 +8,7 @@
 #   PRISTINE=1 scripts/build-local.sh all  # clean rebuild
 #
 # It mirrors what .github/workflows does: a west workspace whose manifest is
-# this repo's config/west.yml (zmk main + zmk-keyboard-cornix + miryoku_zmk),
+# this repo's config/west.yml (zmk main + zmk-keyboard-cornix + zmk-rgbled-widget),
 # then `west build -s zmk/app ... -DZMK_CONFIG=<workspace>/config`.
 #
 # Prerequisites (see README.md "Build locally"):

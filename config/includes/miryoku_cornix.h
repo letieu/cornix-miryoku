@@ -1,9 +1,10 @@
-// Miryoku physical layout mapping for the Cornix
+// 34-key Miryoku mapping for the Cornix
 // (ZMK module: hitsmaxft/zmk-keyboard-cornix, boards jzf/cornix_*)
 //
-// Comfortable 34-key ZMK variant: Esc/Space on the left and Enter/Backspace
-// on the right. Tab/Mouse and Delete/Fun move onto free NAV-layer keys;
-// there are no same-hand thumb chords.
+// Comfortable Esc-first layout: Esc/MEDIA + Space/NAV sit on the two center
+// left thumbs, Enter/SYM + Backspace/NUM on the two center right thumbs.
+// The outermost thumb key on each half is disabled. Tab = hold NAV + I;
+// MOUSE is held from the NAV top-inner key. There are no thumb chords.
 //
 // Binding order is the ZMK transform order from
 // boards/jzf/cornix/cornix-layouts.dtsi (layout_50, 50 positions):
@@ -17,11 +18,9 @@
 //
 // Miryoku uses 5 columns per hand, so one main column per half is left empty
 // with &none. Shipped choice: the **outermost** column (positions 0, 5, 6, 11,
-// 24 and 37) - the same as the Vial layout, so the hole is at the outside of the
-// board and the centre stays fully usable. This matches the Kyria mapping
-// upstream (`XXX` at the start of every left row, at the end of every right row).
-// Move the XXX placeholders to the inner ends instead for upstream Miryoku's
-// "pinkies usable, hole next to the centre" variant.
+// 24 and 37) - the hole is at the outside of the board and the centre stays
+// fully usable. This matches upstream Miryoku's Kyria mapping (`XXX` at the
+// start of every left row, at the end of every right row).
 
 #pragma once
 
@@ -29,10 +28,10 @@
 
 #define XXX &none
 
-// Beyond Miryoku's 36 keys the board has 14 more cells (outer columns, the two
+// Beyond Miryoku's 34 keys the board has 16 more cells (outer columns, the two
 // inner keys and the 3+3 palm keys). They are passed as A00..A13 so hand-placed
-// keys from the .vil survive: A00 is the far top-left, A08 the outer left palm,
-// etc. Empty cells are &none, exactly like the Vial layout.
+// keys survive: A00 is the far top-left, A08 the outer left palm, etc. Empty
+// cells are &none.
 #define MIRYOKU_LAYOUTMAPPING_CORNIX( \
      K00, K01, K02, K03, K04,      K05, K06, K07, K08, K09, \
      K10, K11, K12, K13, K14,      K15, K16, K17, K18, K19, \
@@ -44,7 +43,7 @@
 A00 K00 K01 K02 K03 K04    K05 K06 K07 K08 K09 A01 \
 A02 K10 K11 K12 K13 K14    K15 K16 K17 K18 K19 A03 \
 A04 K20 K21 K22 K23 K24    A06 A07    K25 K26 K27 K28 K29 A05 \
-A08 A09 A10    K32 K33 XXX    K35 K36 XXX    A11 A12 A13
+A08 A09 A10    XXX K32 K33    K35 K36 XXX    A11 A12 A13
 
 #endif
 
