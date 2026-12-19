@@ -31,7 +31,7 @@ built `.uf2` files.
 - **Cornix center four thumbs only**: positions 42/43 = Esc/Space (outer then
   inner of the two active left thumbs), 44/45 = Enter/Backspace; positions 41
   and 46 are `&none`. The two outer thumb keys are disabled.
-- Thumb functions: `Esc` tap / `MOUSE` hold; `Space` tap / `NAV` hold;
+- Thumb functions (outer→center left): `Space` tap / `NAV` hold; `Esc` tap / `MOUSE` hold;
   `Enter` tap / `SYM` hold; `Bksp` tap / `NUM` hold. **No same-hand thumb chords.**
 - **Tab = hold NAV (`Space`) + `I`**. Never map Ctrl+I as Tab (Vim jump list).
 - MOUSE = hold the Esc thumb (tap Esc); on NAV, right home-row

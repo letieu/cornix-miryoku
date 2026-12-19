@@ -18,10 +18,10 @@ config and require a rebuild + USB flash.
   outermost thumb keys (41 and 46) are `&none`.
 - **Esc is a direct tap** on the left center thumb (Vim user), and there are
   **no same-hand thumb chords**.
-  - Left center pair: `Esc`, `Space / NAV`
+  - Left center pair (outer→center): `Space / NAV`, `Esc / MOUSE`
   - Right center pair: `Enter / SYM`, `Backspace / NUM`
 - **Tab = hold NAV (`Space`) + `I`**. Do not use `Ctrl+I` (Vim jump list).
-  MOUSE is tap Esc / hold on the left center thumb; on NAV the right
+  MOUSE is tap Esc / hold on the center left thumb; on NAV the right
   home-row pinkie is tap Delete / hold FUN.
 - The other displaced functions stay on free layer keys: MOUSE right pinkie =
   middle-click, NUM left bottom-pinkie (`Z` spot)
@@ -68,7 +68,7 @@ config and require a rebuild + USB flash.
 - After changing the keymap:
   1. Build both central targets (`scripts/build-local.sh left sweep_left`).
   2. Verify compiled bindings in `~/zmk-cornix-ws/build/{left,sweep_left}/zephyr/zephyr.dts`
-     (center thumbs active, outer thumbs `&none`, NAV `&mo 5`, NAV `I` = TAB).
+     (center thumbs active, outer thumbs `&none`, Esc thumb = `&lt 4 ESC`, NAV `I` = TAB).
   3. Regenerate the cheat sheet: `python3 scripts/render_cheatsheet.py` →
      `images/cornix-zmk-cheatsheet.png`. Plain geometry:
      `python3 scripts/render_board.py --title --out images/cornix-board.png`.
