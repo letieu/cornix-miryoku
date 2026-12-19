@@ -116,7 +116,10 @@ USER_PATCHES = {
         (3, 0): "LALT(KC_Z)",      # Option+Z
     },
     "NAV": {
-        (5, 1): "KC_NO",           # CW_TOGG cleared: caps-word is not used
+        # Comfortable two-thumb ZMK variant: Esc and Space stay physical; the
+        # removed Tab/Mouse and Delete/Fun thumbs move onto free NAV keys.
+        (0, 5): "LT5(KC_TAB)",     # tap Tab, hold MOUSE (left inner-index top)
+        (5, 1): "LT9(KC_DELETE)",  # tap Delete, hold FUN (right home pinkie)
         # Browser history on the free left inner-index cells (col 5 home and
         # bottom row), so back/forward is one reachable key on a held layer
         # instead of the trackpad's three-finger swipe. Cmd+[ / Cmd+] is back /
@@ -136,6 +139,8 @@ USER_PATCHES = {
         # same free cells as NAV: history while the mouse layer is held
         (1, 5): "LGUI(KC_LBRC)",   # Cmd+[  back
         (2, 5): "LGUI(KC_RBRC)",   # Cmd+]  forward
+        # Preserve middle-click after the outer-right thumb is removed on ZMK.
+        (5, 1): "KC_BTN3",
     },
     "MEDIA": {
         # RGB keys are no-ops on this RMK build, so they were blanked in Vial
@@ -143,9 +148,20 @@ USER_PATCHES = {
         (4, 2): "KC_NO",
         (4, 3): "KC_NO",
         (4, 4): "KC_NO",
-        (4, 5): "KC_NO",
+        # The removed outer-right thumb's Mute moves to the free inner top key.
+        (4, 5): "KC_MUTE",
+    },
+    "NUM": {
+        # Removed outer-left thumb on the two-thumb ZMK mapping.
+        (4, 5): "KC_MINUS",
+    },
+    "SYM": {
+        # Removed outer-left thumb on the two-thumb ZMK mapping.
+        (4, 5): "LSFT(KC_MINUS)",
     },
     "FUN": {
+        # Keep a dedicated Tab here too; Ctrl+I remains the usual Tab on BASE.
+        (4, 5): "KC_TAB",
         # outer column: Vial "Custom" keycodes USER00..USER02
         (1, 0): "USER00",
         (2, 0): "USER01",

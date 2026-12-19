@@ -14,7 +14,7 @@ same bits as `gh workflow run` would produce (only the compiler host differs).
 
 Contents: ZMK `main` + `zmk-keyboard-cornix` (no `miryoku_zmk` needed any more),
 layers generated from `vial/cornix-miryoku-qwerty.vil` (`scripts/gen_zmk_keys.py`),
-standard 34/Ferris two-thumb chords, urob-style timeless home-row mods, `&mmv`
+Esc-first 34-key two-thumb layout without thumb chords, urob-style timeless home-row mods, `&mmv`
 mouse-speed override and **ZMK Studio**. Cornix images also have rotary encoders
 (volume / wheel), battery/connection LED indicators (`cornix_indicator` shield)
 and outer-column Bluetooth profile keys. Cornix images have no SoftDevice and

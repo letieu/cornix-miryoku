@@ -34,19 +34,23 @@ changes) and the human docs in `README.md`, `vial/README.md`.
   quick-tap 175, require-prior-idle 150, positional lists per hand,
   `hold-trigger-on-release`). RMK cannot do positional hold-taps, so the two
   firmwares differ here by design.
-- **ZMK uses two thumbs per side**, matching upstream Miryoku's 34/Ferris
-  mapping: Space/NAV + Tab/MOUSE on the left, Enter/SYM + Backspace/NUM on the
-  right. Chord each pair for Esc/MEDIA and Delete/FUN respectively (200 ms
-  combo term). The `.vil` files deliberately keep all three physical thumbs
-  because RMK cannot implement these ZMK combos.
+- **ZMK uses two thumbs per side with no thumb chords**: Esc/MEDIA +
+  Space/NAV on the left, Enter/SYM + Backspace/NUM on the right. Esc must stay
+  a direct physical tap because the user is a Vim user; Ctrl+I is the usual Tab.
+  The removed Tab/MOUSE and Delete/FUN thumbs move to NAV `(0,5)` and `(5,1)`.
+  The `.vil` base keeps the original three Miryoku thumbs as the RMK fallback,
+  while the relocated layer keys are duplicated there as the generator source.
 - Encoder push buttons stay `KC_MUTE` / `KC_BTN3`.
 - The user's own hand edits live in `USER_PATCHES` in the generator: screenshot
-  `SGUI(KC_4)` and `LALT(KC_Z)` on the left outer column/palm, `CW_TOGG` and the
-  MEDIA `RGB_*` keys blanked, `LCTL(KC_LEFT/UP/DOWN/RIGHT)` on the MOUSE layer's
+  `SGUI(KC_4)` and `LALT(KC_Z)` on the left outer column/palm, the MEDIA
+  `RGB_*` keys blanked, `LCTL(KC_LEFT/UP/DOWN/RIGHT)` on the MOUSE layer's
   top row (macOS window keys instead of clipboard), scroll direction flipped on
   the MOUSE home row, `LGUI(KC_LBRC)`/`LGUI(KC_RBRC)` (browser back/forward) on
   the free left inner-index cells `(1,5)`/`(2,5)` of NAV and MOUSE, and
-  `USER00`–`USER02` on the FUN outer column.
+  `USER00`–`USER02` on the FUN outer column. The NAV caps-word cell is now
+  `LT9(KC_DELETE)`. Two-thumb ZMK relocations live here too: NAV `(0,5)` =
+  `LT5(KC_TAB)`, MOUSE `(5,1)` = middle-click, and right inner-top `(4,5)` =
+  Mute/Minus/Underscore/Tab on MEDIA/NUM/SYM/FUN respectively.
   `vial/current.vil` is the export they came from — keep it in sync when the user
   hands over a new one instead of hand-editing a generated `.vil`.
 - **Mouse keys**: RMK's Vial implementation has **no mouse-key settings** (its
@@ -112,11 +116,11 @@ changes) and the human docs in `README.md`, `vial/README.md`.
   `config/cornix.keymap` and `config/cradio.keymap` are thin board wrappers;
   the Cornix wrapper adds `sensor-bindings` to every layer (left = volume,
   right = `&msc` wheel). `miryoku_cornix.h` and `miryoku_sweep.h` select the
-  same K33/K34/K35/K36 thumbs on their respective physical transforms.
-- Standard Miryoku 34-key thumb chords live in
-  `config/includes/miryoku_34_thumb_combos.dtsi` and are included by the shared
-  keymap. Keep them layer-specific (not just BASE): NUM `.`, SYM `(`, FUN
-  Application, NAV Delete, BUTTON/MOUSE middle click, MEDIA Mute.
+  same K32/K33/K35/K36 thumbs on their respective physical transforms.
+- Do not reintroduce same-hand thumb chords: the user explicitly rejected them.
+  Keep Esc as a direct physical thumb. Tab/MOUSE and Delete/FUN belong on the
+  free NAV keys `(0,5)` and `(5,1)`; keep the other displaced layer functions
+  on their documented free cells so the 34-key core loses no useful binding.
 - LEDs: two WS2812 per half on SPI3 behind `EXT_POWER`. They are **indicators**,
   not underglow: the halves are built with `-DSHIELD=cornix_indicator` and the
   `zmk-rgbled-widget` module (battery + split connection, power rail switches off

@@ -136,10 +136,14 @@ on the keyboard instead of silently reverting to stock Miryoku:
 |---|---|---|---|
 | BASE | top row, outer-left | `SGUI(KC_4)` | ⌘⇧4 screenshot |
 | BASE | outer palm, left | `LALT(KC_Z)` | ⌥Z |
-| NAV | home row, outer-left | `KC_NO` | caps word removed |
+| NAV | left inner-index, top row | `LT5(KC_TAB)` | Tab / MOUSE for the no-chord two-thumb ZMK variant |
+| NAV | right home-row pinkie | `LT9(KC_DELETE)` | Delete / FUN (replaces unused caps word) |
+| NAV + MOUSE | left inner-index, home/bottom | `LGUI(KC_LBRC/RBRC)` | browser back / forward |
 | MOUSE | top row (right hand) | `LCTL(KC_LEFT/UP/DOWN/RIGHT)` | macOS window / desktop-space keys instead of the clipboard shortcuts |
 | MOUSE | home row (right hand) | `KC_WH_D`, `KC_WH_U` | scroll direction flipped (ids 3 and 4 of the right home row) |
+| MOUSE | right home-row pinkie | `KC_BTN3` | middle-click replacement for the removed ZMK thumb |
 | MEDIA | top row (right hand) | `KC_NO` | `RGB_*` blanked |
+| MEDIA / NUM / SYM / FUN | right inner-index, top row | Mute / Minus / Underscore / Tab | replacements for removed two-thumb ZMK bindings |
 | FUN | outer column, left | `USER00`–`USER02` | firmware custom keycodes |
 
 Add a row there rather than editing a generated `.vil` by hand, otherwise the

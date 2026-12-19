@@ -59,10 +59,10 @@
   &ind_con, &none, &none, &none                                           
 
 #define MIRYOKU_LAYER_NAV \
-  &bootloader, &to 2, &to 1, &to 0, &none,                                \
+  &bootloader, &to 2, &to 1, &to 0, &lt 5 TAB,                            \
   &kp LG(LS(Z)), &kp LG(V), &kp LG(C), &kp LG(X), &kp LG(Z),              \
   &kp LCTL, &kp LALT, &kp LGUI, &kp LSFT, &kp LG(LBKT),                   \
-  &kp LEFT, &kp DOWN, &kp UP, &kp RIGHT, &none,                           \
+  &kp LEFT, &kp DOWN, &kp UP, &kp RIGHT, &lt 9 DEL,                       \
   &none, &kp RALT, &to 7, &to 4, &kp LG(RBKT),                            \
   &kp HOME, &kp PG_DN, &kp PG_UP, &kp END, &kp INS,                       \
   &none, &none, &none, &none, &none,                                      \
@@ -75,7 +75,7 @@
   &bootloader, &to 2, &to 1, &to 0, &none,                                \
   &kp LC(LEFT), &kp LC(DOWN), &kp LC(UP), &kp LC(RIGHT), &kp LG(Z),       \
   &kp LCTL, &kp LALT, &kp LGUI, &kp LSFT, &kp LG(LBKT),                   \
-  &mmv MOVE_LEFT, &mmv MOVE_DOWN, &mmv MOVE_UP, &mmv MOVE_RIGHT, &none,   \
+  &mmv MOVE_LEFT, &mmv MOVE_DOWN, &mmv MOVE_UP, &mmv MOVE_RIGHT, &mkp MB3,\
   &none, &kp RALT, &to 8, &to 5, &kp LG(RBKT),                            \
   &msc SCRL_LEFT, &msc SCRL_UP, &msc SCRL_DOWN, &msc SCRL_RIGHT, &none,   \
   &none, &none, &none, &none, &none,                                      \
@@ -86,7 +86,7 @@
 
 #define MIRYOKU_LAYER_MEDIA \
   &bootloader, &to 2, &to 1, &to 0, &none,                                \
-  &none, &none, &none, &none, &none,                                      \
+  &kp C_MUTE, &none, &none, &none, &none,                                 \
   &kp LCTL, &kp LALT, &kp LGUI, &kp LSFT, &none,                          \
   &none, &kp C_PREV, &kp C_VOL_DN, &kp C_VOL_UP, &kp C_NEXT,              \
   &none, &kp RALT, &to 9, &to 6, &none,                                   \
@@ -99,7 +99,7 @@
 
 #define MIRYOKU_LAYER_NUM \
   &kp LBKT, &kp N7, &kp N8, &kp N9, &kp RBKT,                             \
-  &none, &to 0, &to 1, &to 2, &bootloader,                                \
+  &kp MINUS, &to 0, &to 1, &to 2, &bootloader,                            \
   &kp SEMI, &kp N4, &kp N5, &kp N6, &kp EQUAL,                            \
   &none, &kp LSFT, &kp LGUI, &kp LALT, &kp LCTL,                          \
   &kp GRAVE, &kp N1, &kp N2, &kp N3, &kp BSLH,                            \
@@ -112,7 +112,7 @@
 
 #define MIRYOKU_LAYER_SYM \
   &kp LBRC, &kp LS(N7), &kp LS(N8), &kp LS(N9), &kp RBRC,                 \
-  &none, &to 0, &to 1, &to 2, &bootloader,                                \
+  &kp LS(MINUS), &to 0, &to 1, &to 2, &bootloader,                        \
   &kp LS(SEMI), &kp LS(N4), &kp LS(N5), &kp LS(N6), &kp LS(EQUAL),        \
   &none, &kp LSFT, &kp LGUI, &kp LALT, &kp LCTL,                          \
   &kp LS(GRAVE), &kp LS(N1), &kp LS(N2), &kp LS(N3), &kp LS(BSLH),        \
@@ -125,7 +125,7 @@
 
 #define MIRYOKU_LAYER_FUN \
   &kp F12, &kp F7, &kp F8, &kp F9, &kp PSCRN,                             \
-  &none, &to 0, &to 1, &to 2, &bootloader,                                \
+  &kp TAB, &to 0, &to 1, &to 2, &bootloader,                              \
   &kp F11, &kp F4, &kp F5, &kp F6, &kp SCROLLLOCK,                        \
   &none, &kp LSFT, &kp LGUI, &kp LALT, &kp LCTL,                          \
   &kp F10, &kp F1, &kp F2, &kp F3, &kp PAUSE_BREAK,                       \

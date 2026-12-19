@@ -138,13 +138,13 @@ those spellings, they are not real changes. Encode the real differences in
 - The `.vil` cannot carry per-key tapping-term overrides; HRM behaviour is the
   global QMK settings block plus whatever the firmware implements. On the ZMK
   side the shared behaviors live in `config/includes/miryoku.keymap`.
-- **ZMK is the shared 34-key/two-thumb layout** on Cornix and Sweep/Cradio:
-  left Space/NAV + Tab/MOUSE, right Enter/SYM + Backspace/NUM. The standard
-  Miryoku Ferris chords emulate Esc/MEDIA and Delete/FUN, including the
-  layer-specific NUM/SYM/FUN/NAV/MOUSE/MEDIA/BUTTON chords. The board mappings
-  select K33/K34/K35/K36; shared combo code lives in
-  `config/includes/miryoku_34_thumb_combos.dtsi`. The `.vil` stays three-thumb
-  because RMK cannot implement those ZMK combos.
+- **ZMK is the shared 34-key/two-thumb layout** on Cornix and Sweep/Cradio,
+  with **no thumb chords**: left Esc/MEDIA + Space/NAV, right Enter/SYM +
+  Backspace/NUM. Esc is a direct physical tap for Vim; Ctrl+I is the usual Tab.
+  The board mappings select K32/K33/K35/K36. Tab/MOUSE and Delete/FUN move to
+  NAV `(0,5)` and `(5,1)`; Minus, Underscore, Mute, middle-click and FUN Tab
+  have replacements on their layers' free cells. The `.vil` base keeps the
+  original three-thumb RMK fallback and the generator carries the relocations.
 - ZMK flashing: the Cornix bootloader volume is `cornix` (not `NICENANO`), the Cornix firmware
   is no-SoftDevice so the s140 restore is unnecessary, and newer macOS mounts
   the volume read-only - use `scripts/flash-uf2-raw.sh`. Only the left/central

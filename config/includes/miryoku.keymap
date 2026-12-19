@@ -27,24 +27,20 @@
 #define U_EXPAND(macro, ...) macro(__VA_ARGS__)
 
 // Physical positions for positional hold-taps and combos. Both mappings select
-// K33/K34 on the left and K35/K36 on the right; K32/K37 are thumb chords.
+// K32/K33 on the left and K35/K36 on the right; K34/K37 move onto layer keys.
 #ifdef MIRYOKU_CORNIX
-// Cornix: 42/43 = Space/Tab, 44/45 = Enter/Backspace.
+// Cornix: 41/42 = Esc/Space, 44/45 = Enter/Backspace.
 #define KEYS_L 0 1 2 3 4 5 12 13 14 15 16 17 24 25 26 27 28 29 30 38 39 40
 #define KEYS_R 6 7 8 9 10 11 18 19 20 21 22 23 31 32 33 34 35 36 37 47 48 49
-#define THUMBS 42 43 44 45
-#define THUMB_LEFT 42 43
-#define THUMB_RIGHT 44 45
+#define THUMBS 41 42 44 45
 #define KEY_J 19
 #define KEY_K 20
 #define KEY_L 21
 #else
-// Ferris/Sweep: 30/31 = Space/Tab, 32/33 = Enter/Backspace.
+// Ferris/Sweep: 30/31 = Esc/Space, 32/33 = Enter/Backspace.
 #define KEYS_L 0 1 2 3 4 10 11 12 13 14 20 21 22 23 24
 #define KEYS_R 5 6 7 8 9 15 16 17 18 19 25 26 27 28 29
 #define THUMBS 30 31 32 33
-#define THUMB_LEFT 30 31
-#define THUMB_RIGHT 32 33
 #define KEY_J 16
 #define KEY_K 17
 #define KEY_L 18
@@ -159,8 +155,6 @@
       require-prior-idle-ms = <80>;
       bindings = <&kp RBKT>;
     };
-
-#include "miryoku_34_thumb_combos.dtsi"
   };
 };
 

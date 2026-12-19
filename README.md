@@ -41,7 +41,6 @@ prints the whole layout as a keyboard picture without needing Vial.
 | `config/cornix.keymap`, `config/cradio.keymap` | Thin board wrappers: Cornix encoders/LEDs or Sweep mapping |
 | `config/includes/miryoku.keymap` | Shared keymap: generated layers, HRMs, mouse speed and combos |
 | `config/includes/miryoku_cornix.h`, `miryoku_sweep.h` | Map the same 34 logical keys onto the Cornix 50-position and Sweep 34-position transforms |
-| `config/includes/miryoku_34_thumb_combos.dtsi` | Shared standard Miryoku two-thumb chords |
 | `config/includes/miryoku_keys_generated.h` | **Generated** layer contents from `vial/cornix-miryoku-qwerty.vil` - do not edit by hand |
 | `scripts/gen_zmk_keys.py` | `.vil` -> `MIRYOKU_LAYER_*` macros, so both ZMK builds carry the Vial layout |
 | `scripts/build-local.sh` | Local west build of all seven artifacts (Cornix halves get `-DSHIELD=cornix_indicator`) |
@@ -59,26 +58,29 @@ prints the whole layout as a keyboard picture without needing Vial.
 
 ### Shared 34-key ZMK layout (two thumbs per side)
 
-The ZMK build uses Miryoku's standard **34/Ferris** mapping on both boards.
-The Cornix's inner-left thumb and outer-right thumb are disabled, leaving the
-same physical roles as a Sweep:
+Both boards use the same **34-key core with no thumb chords**. Esc is a direct
+physical tap for Vim; the Cornix's two outer thumb keys are disabled:
 
 ```
-left:   Space / NAV    Tab / MOUSE       right:   Enter / SYM    Backspace / NUM
-          +                    +                         +                  +
- chord: Esc / MEDIA (tap / hold)         chord: Delete / FUN (tap / hold)
+left:   Esc / MEDIA    Space / NAV       right:   Enter / SYM    Backspace / NUM
+         tap / hold     tap / hold                  tap / hold     tap / hold
 ```
 
-Press each pair together within **200 ms**. A quick chord taps Esc/Delete;
-holding it opens MEDIA/FUN. The layer-specific Miryoku chords are included too:
-`.` on NUM, `(` on SYM, Application on FUN, Delete on NAV, middle-click on
-BUTTON/MOUSE, and Mute on MEDIA. Suitable keycaps/thumb positioning are needed
-to press a pair comfortably.
+The two removed thumb functions move to comfortable NAV-layer keys instead:
 
-The `.vil` files intentionally retain the three physical thumb keys for the
-stock RMK/Vial firmware, which cannot implement these ZMK combos. Cornix-only
-extras (encoders, palm keys, screenshot/Option-Z keys and LED indicators) do
-not exist on the Sweep; all keys in the shared 34-key core are identical.
+| Hold Space/NAV, then press | Tap | Hold |
+|---|---|---|
+| left inner-index, top row | Tab | MOUSE |
+| right home-row pinkie | Delete | FUN |
+
+**Ctrl+I** remains the usual Tab on BASE. The other displaced bindings are also
+preserved: Minus on NUM, Underscore on SYM, Mute on MEDIA, middle-click on
+MOUSE, and Tab on FUN.
+
+The `.vil` base keeps the original three Miryoku thumb keys as the RMK/Vial
+fallback, while its layer data carries the relocated keys used by both ZMK
+boards. Cornix-only extras (encoders, palm keys, screenshot/Option-Z keys and
+LED indicators) do not exist on the Sweep; the shared 34-key core is identical.
 
 ![Cornix key geometry without legends](images/cornix-board.png)
 
@@ -105,14 +107,15 @@ the right rows.
 On the **NAV** and **MOUSE** layers the two free left cells of the inner column
 (`(1,5)` home row, `(2,5)` bottom row - the inner neighbour of the left index)
 are `Cmd+[` = **back** and `Cmd+]` = **forward**, the shortcuts Safari, Chrome
-and Firefox all use on macOS. Hold the NAV thumb (`LT4(SPACE)`) or the MOUSE
-thumb (`LT5(TAB)`) and the left inner-index finger goes back/forward with one
-keypress - no trackpad, no mouse. They come from `USER_PATCHES` in
+and Firefox all use on macOS. With NAV or MOUSE active, the left inner-index
+finger goes back/forward with one
+keypress - no trackpad, no mouse. Hold Space for NAV; MOUSE is reached by
+holding the NAV top-row inner-index key. These come from `USER_PATCHES` in
 `vial/make_miryoku_vil.py`, so the `.vil` (Vial/RMK path) carries them too.
 
 ```
    NAV / MOUSE, left half
-   r0 | ·   QK_BOOT  TO(2)    TO(1)    TO(0)   ·
+   r0 | ·   QK_BOOT  TO(2)    TO(1)    TO(0)   Tab/Mouse
    r1 | ·   KC_LCTL  KC_LALT  KC_LGUI  KC_LSFT  Cmd+[   <- back
    r2 | ·   ·        RALT     TO(7/8)  TO(4/5)  Cmd+]   <- forward
 ```

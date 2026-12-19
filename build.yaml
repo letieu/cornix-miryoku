@@ -1,7 +1,7 @@
 ---
 # Shared 34-key Miryoku firmware for Cornix and Ferris Sweep/Cradio.
 # Board-specific position mappings live in config/includes/; both boards use
-# the same generated layers, behaviors and thumb chords.
+# the same generated layers, behaviors and relocated thumb functions.
 include:
   # standard split: left half is the central
   - board: cornix_left//zmk

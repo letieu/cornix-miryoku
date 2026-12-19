@@ -305,7 +305,7 @@
     "TO(2)",
     "TO(1)",
     "TO(0)",
-    "KC_NO",
+    "LT5(KC_TAB)",
     -1
    ],
    [
@@ -346,7 +346,7 @@
    ],
    [
     "KC_NO",
-    "KC_NO",
+    "LT9(KC_DELETE)",
     "KC_RIGHT",
     "KC_UP",
     "KC_DOWN",
@@ -420,7 +420,7 @@
    ],
    [
     "KC_NO",
-    "KC_NO",
+    "KC_BTN3",
     "KC_MS_R",
     "KC_MS_U",
     "KC_MS_D",
@@ -489,7 +489,7 @@
     "KC_NO",
     "KC_NO",
     "KC_NO",
-    "KC_NO",
+    "KC_MUTE",
     -1
    ],
    [
@@ -563,7 +563,7 @@
     "TO(2)",
     "TO(1)",
     "TO(0)",
-    "KC_NO",
+    "KC_MINUS",
     -1
    ],
    [
@@ -637,7 +637,7 @@
     "TO(2)",
     "TO(1)",
     "TO(0)",
-    "KC_NO",
+    "LSFT(KC_MINUS)",
     -1
    ],
    [
@@ -711,7 +711,7 @@
     "TO(2)",
     "TO(1)",
     "TO(0)",
-    "KC_NO",
+    "KC_TAB",
     -1
    ],
    [
