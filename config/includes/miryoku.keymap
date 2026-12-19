@@ -1,0 +1,188 @@
+// Shared 34-key Miryoku keymap for Cornix and Ferris Sweep/Cradio.
+// The board wrapper includes its physical mapping before this file.
+
+// Pointer speed ceiling; must precede <dt-bindings/zmk/pointing.h>.
+#define ZMK_POINTING_DEFAULT_MOVE_VAL 2400
+// Wheel rate: 40 detents/s, with fractional detents carried between ticks.
+#define ZMK_POINTING_DEFAULT_SCRL_VAL 40
+
+#include <behaviors.dtsi>
+#include <behaviors/mouse_keys.dtsi>
+#include <dt-bindings/zmk/keys.h>
+#include <dt-bindings/zmk/bt.h>
+#include <dt-bindings/zmk/outputs.h>
+#include <dt-bindings/zmk/pointing.h>
+
+#ifdef MIRYOKU_CORNIX
+#include <behaviors/rgbled_widget.dtsi>   // &ind_bat / &ind_con
+#endif
+
+#include "miryoku_keys_generated.h"
+
+#ifndef SENSOR_BINDINGS
+#define SENSOR_BINDINGS
+#endif
+
+// Expand the layer macro before the physical mapping collects its arguments.
+#define U_EXPAND(macro, ...) macro(__VA_ARGS__)
+
+// Physical positions for positional hold-taps and combos. Both mappings select
+// K33/K34 on the left and K35/K36 on the right; K32/K37 are thumb chords.
+#ifdef MIRYOKU_CORNIX
+// Cornix: 42/43 = Space/Tab, 44/45 = Enter/Backspace.
+#define KEYS_L 0 1 2 3 4 5 12 13 14 15 16 17 24 25 26 27 28 29 30 38 39 40
+#define KEYS_R 6 7 8 9 10 11 18 19 20 21 22 23 31 32 33 34 35 36 37 47 48 49
+#define THUMBS 42 43 44 45
+#define THUMB_LEFT 42 43
+#define THUMB_RIGHT 44 45
+#define KEY_J 19
+#define KEY_K 20
+#define KEY_L 21
+#else
+// Ferris/Sweep: 30/31 = Space/Tab, 32/33 = Enter/Backspace.
+#define KEYS_L 0 1 2 3 4 10 11 12 13 14 20 21 22 23 24
+#define KEYS_R 5 6 7 8 9 15 16 17 18 19 25 26 27 28 29
+#define THUMBS 30 31 32 33
+#define THUMB_LEFT 30 31
+#define THUMB_RIGHT 32 33
+#define KEY_J 16
+#define KEY_K 17
+#define KEY_L 18
+#endif
+
+/ {
+  behaviors {
+    // "Timeless" home-row mods: a same-hand roll cannot resolve as a modifier.
+    hml: hml {
+      compatible = "zmk,behavior-hold-tap";
+      #binding-cells = <2>;
+      flavor = "balanced";
+      tapping-term-ms = <280>;
+      quick-tap-ms = <175>;
+      require-prior-idle-ms = <150>;
+      bindings = <&kp>, <&kp>;
+      hold-trigger-key-positions = <KEYS_R THUMBS>;
+      hold-trigger-on-release;
+    };
+    hmr: hmr {
+      compatible = "zmk,behavior-hold-tap";
+      #binding-cells = <2>;
+      flavor = "balanced";
+      tapping-term-ms = <280>;
+      quick-tap-ms = <175>;
+      require-prior-idle-ms = <150>;
+      bindings = <&kp>, <&kp>;
+      hold-trigger-key-positions = <KEYS_L THUMBS>;
+      hold-trigger-on-release;
+    };
+
+#ifdef MIRYOKU_CORNIX
+    enc_scroll: enc_scroll {
+      compatible = "zmk,behavior-sensor-rotate-var";
+      #sensor-binding-cells = <2>;
+      bindings = <&msc>, <&msc>;
+    };
+#endif
+  };
+
+  keymap {
+    compatible = "zmk,keymap";
+
+    base {
+      display-name = "BASE";
+      bindings = <U_EXPAND(MIRYOKU_MAPPING, MIRYOKU_LAYER_BASE)>;
+      SENSOR_BINDINGS
+    };
+    extra {
+      display-name = "EXTRA";
+      bindings = <U_EXPAND(MIRYOKU_MAPPING, MIRYOKU_LAYER_EXTRA)>;
+      SENSOR_BINDINGS
+    };
+    tap {
+      display-name = "TAP";
+      bindings = <U_EXPAND(MIRYOKU_MAPPING, MIRYOKU_LAYER_TAP)>;
+      SENSOR_BINDINGS
+    };
+    button {
+      display-name = "BUTTON";
+      bindings = <U_EXPAND(MIRYOKU_MAPPING, MIRYOKU_LAYER_BUTTON)>;
+      SENSOR_BINDINGS
+    };
+    nav {
+      display-name = "NAV";
+      bindings = <U_EXPAND(MIRYOKU_MAPPING, MIRYOKU_LAYER_NAV)>;
+      SENSOR_BINDINGS
+    };
+    mouse {
+      display-name = "MOUSE";
+      bindings = <U_EXPAND(MIRYOKU_MAPPING, MIRYOKU_LAYER_MOUSE)>;
+      SENSOR_BINDINGS
+    };
+    media {
+      display-name = "MEDIA";
+      bindings = <U_EXPAND(MIRYOKU_MAPPING, MIRYOKU_LAYER_MEDIA)>;
+      SENSOR_BINDINGS
+    };
+    num {
+      display-name = "NUM";
+      bindings = <U_EXPAND(MIRYOKU_MAPPING, MIRYOKU_LAYER_NUM)>;
+      SENSOR_BINDINGS
+    };
+    sym {
+      display-name = "SYM";
+      bindings = <U_EXPAND(MIRYOKU_MAPPING, MIRYOKU_LAYER_SYM)>;
+      SENSOR_BINDINGS
+    };
+    fun {
+      display-name = "FUN";
+      bindings = <U_EXPAND(MIRYOKU_MAPPING, MIRYOKU_LAYER_FUN)>;
+      SENSOR_BINDINGS
+    };
+  };
+
+  combos {
+    compatible = "zmk,combos";
+
+    // Neovim brackets, base layer only. A short idle requirement lets fast
+    // typing bypass the combo immediately instead of buffering J/K/L.
+    combo_lbkt {
+      key-positions = <KEY_J KEY_K>;
+      layers = <0>;
+      timeout-ms = <30>;
+      require-prior-idle-ms = <80>;
+      bindings = <&kp LBKT>;
+    };
+    combo_rbkt {
+      key-positions = <KEY_K KEY_L>;
+      layers = <0>;
+      timeout-ms = <30>;
+      require-prior-idle-ms = <80>;
+      bindings = <&kp RBKT>;
+    };
+
+#include "miryoku_34_thumb_combos.dtsi"
+  };
+};
+
+// Thumb layer-taps use Miryoku's tap-preferred behaviour and the .vil timings.
+&lt {
+  tapping-term-ms = <200>;
+  quick-tap-ms = <150>;
+  require-prior-idle-ms = <150>;
+};
+
+// Pointer: accurate short taps, linear ramp to 2400 px/s over 200 ms.
+&mmv {
+  acceleration-exponent = <1>;
+  time-to-max-speed-ms = <200>;
+  delay-ms = <0>;
+  trigger-period-ms = <8>;
+};
+
+// No wheel ramp: even a short tap produces a useful fraction of a detent.
+&msc {
+  acceleration-exponent = <0>;
+  time-to-max-speed-ms = <0>;
+  delay-ms = <0>;
+  trigger-period-ms = <16>;
+};

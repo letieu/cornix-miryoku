@@ -4,7 +4,7 @@
 #
 #   scripts/build-local.sh                 # left + right halves
 #   scripts/build-local.sh left            # one target
-#   scripts/build-local.sh all             # left right ph_left dongle reset
+#   scripts/build-local.sh all             # every Cornix and Sweep artifact
 #   PRISTINE=1 scripts/build-local.sh all  # clean rebuild
 #
 # It mirrors what .github/workflows does: a west workspace whose manifest is
@@ -22,7 +22,7 @@ REPO_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 WS="${ZMK_WORKSPACE:-$HOME/zmk-cornix-ws}"
 TARGETS=("$@")
 [ ${#TARGETS[@]} -eq 0 ] && TARGETS=(left right)
-if [ "${TARGETS[0]}" = "all" ]; then TARGETS=(left right ph_left dongle reset); fi
+if [ "${TARGETS[0]}" = "all" ]; then TARGETS=(left right ph_left dongle sweep_left sweep_right reset); fi
 
 if ! command -v west >/dev/null 2>&1; then
   echo "west not found. Activate the venv that has west: source ~/.venvs/zmk/bin/activate" >&2
@@ -88,8 +88,10 @@ for t in "${TARGETS[@]}"; do
     right)   build right   cornix_right//zmk cornix_indicator "-S studio-rpc-usb-uart" ;;
     ph_left) build ph_left cornix_ph_left//zmk cornix_indicator "-S studio-rpc-usb-uart" ;;
     dongle)  build dongle  nice_nano//zmk cornix_dongle_adapter "-S studio-rpc-usb-uart -S nrf52840-nosd" ;;
+    sweep_left)  build sweep_left  nice_nano//zmk cradio_left  "-S studio-rpc-usb-uart" ;;
+    sweep_right) build sweep_right nice_nano//zmk cradio_right "-S studio-rpc-usb-uart" ;;
     reset)   build reset   cornix_right//zmk settings_reset "-S studio-rpc-usb-uart -S nrf52840-nosd" ;;
-    *) echo "unknown target: $t (left|right|ph_left|dongle|reset|all)" >&2; exit 1 ;;
+    *) echo "unknown target: $t (left|right|ph_left|dongle|sweep_left|sweep_right|reset|all)" >&2; exit 1 ;;
   esac
 done
 
@@ -102,6 +104,8 @@ artifact_name() {          # bash 3.2 on macOS: no associative arrays
     right)   echo right-peripheral.uf2 ;;
     ph_left) echo left-peripheral-dongle.uf2 ;;
     dongle)  echo dongle-central.uf2 ;;
+    sweep_left)  echo sweep-left-central.uf2 ;;
+    sweep_right) echo sweep-right-peripheral.uf2 ;;
     reset)   echo settings-reset.uf2 ;;
   esac
 }

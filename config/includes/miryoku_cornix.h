@@ -1,6 +1,10 @@
 // Miryoku physical layout mapping for the Cornix
 // (ZMK module: hitsmaxft/zmk-keyboard-cornix, boards jzf/cornix_*)
 //
+// ZMK uses the standard 34-key Ferris/Sweep subset: Space/Tab on the left and
+// Enter/Backspace on the right. The two unused thumb positions (K32/K37) are
+// emulated by the chords in miryoku_34_thumb_combos.dtsi.
+//
 // Binding order is the ZMK transform order from
 // boards/jzf/cornix/cornix-layouts.dtsi (layout_50, 50 positions):
 //
@@ -40,7 +44,7 @@
 A00 K00 K01 K02 K03 K04    K05 K06 K07 K08 K09 A01 \
 A02 K10 K11 K12 K13 K14    K15 K16 K17 K18 K19 A03 \
 A04 K20 K21 K22 K23 K24    A06 A07    K25 K26 K27 K28 K29 A05 \
-A08 A09 A10    K32 K33 K34    K35 K36 K37    A11 A12 A13
+A08 A09 A10    XXX K33 K34    K35 K36 XXX    A11 A12 A13
 
 #endif
 

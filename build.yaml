@@ -1,8 +1,7 @@
 ---
-# Build matrix for the Miryoku-Cornix firmware.
-# Miryoku is a 36-key layout; the Cornix-specific position mapping lives in
-# config/includes/miryoku_cornix.h and the rest of the keymap comes from
-# manna-harbour/miryoku_zmk.
+# Shared 34-key Miryoku firmware for Cornix and Ferris Sweep/Cradio.
+# Board-specific position mappings live in config/includes/; both boards use
+# the same generated layers, behaviors and thumb chords.
 include:
   # standard split: left half is the central
   - board: cornix_left//zmk
@@ -24,6 +23,17 @@ include:
     shield: cornix_dongle_adapter
     snippet: studio-rpc-usb-uart nrf52840-nosd
     artifact-name: cornix_miryoku_dongle
+
+  # Ferris Sweep (ZMK's Cradio shield) on a nice!nano-compatible controller
+  - board: nice_nano//zmk
+    shield: cradio_left
+    snippet: studio-rpc-usb-uart
+    artifact-name: sweep_miryoku_left
+
+  - board: nice_nano//zmk
+    shield: cradio_right
+    snippet: studio-rpc-usb-uart
+    artifact-name: sweep_miryoku_right
 
   # clears stored settings / BLE bonds before pairing the new firmware
   - board: cornix_right//zmk

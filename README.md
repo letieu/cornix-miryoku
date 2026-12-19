@@ -1,4 +1,4 @@
-# Miryoku for the Cornix
+# 34-key Miryoku for Cornix and Sweep
 
 ![The Cornix split keyboard, two halves with rotary encoders](images/cornix-photo.webp)
 
@@ -6,13 +6,15 @@
 That one is the older 4-row/54-key revision; the layout in this repo targets the
 current 3-row board (50 keys). Photo from an eBay listing.*
 
-ZMK firmware that puts the [Miryoku](https://github.com/manna-harbour/miryoku)
+ZMK firmware that puts a shared **34-key** [Miryoku](https://github.com/manna-harbour/miryoku)
 layout on the Cornix (`jzf/cornix_*` boards from
-[hitsmaxft/zmk-keyboard-cornix](https://github.com/hitsmaxft/zmk-keyboard-cornix)).
+[hitsmaxft/zmk-keyboard-cornix](https://github.com/hitsmaxft/zmk-keyboard-cornix))
+and on a 34-key Ferris Sweep (ZMK's `cradio` shield).
 
 ![The shipped QWERTY base layer on the Cornix](images/cornix-base-layer.png)
 
-*The shipped base layer (`vial/cornix-miryoku-qwerty.vil`): letters on the keys;
+*The RMK/Vial base layer (`vial/cornix-miryoku-qwerty.vil`; the ZMK two-thumb
+variant is described below): letters on the keys;
 the ⌃ ⌥ ⌘ ⇧ above them are home-row mods (`LCTL_T`, `LALT_T`, `LGUI_T`,
 `LSFT_T` - Cmd/Ctrl swapped for macOS); `L3`-`L9` are layer taps on the thumbs.
 Drawn by `scripts/render_board.py` from the board's own key geometry (stagger,
@@ -36,22 +38,47 @@ prints the whole layout as a keyboard picture without needing Vial.
 |---|---|
 | `images/` | Pictures: `cornix-photo.webp` (a Cornix build), `cornix-board.png` (drawn geometry), `cornix-base-layer.png` (base layer on the caps) |
 | `scripts/render_board.py` | Draws those pictures from the board geometry (vendored as `scripts/cornix_layout50.json`); `--vil <file>` prints a keymap onto the caps |
-| `config/cornix.keymap` | Self-contained keymap: generated layers, HRMs, mouse speed, encoders |
-| `config/includes/miryoku_cornix.h` | Maps Miryoku's 36 keys onto the Cornix 50-position transform (outer columns dead) |
+| `config/cornix.keymap`, `config/cradio.keymap` | Thin board wrappers: Cornix encoders/LEDs or Sweep mapping |
+| `config/includes/miryoku.keymap` | Shared keymap: generated layers, HRMs, mouse speed and combos |
+| `config/includes/miryoku_cornix.h`, `miryoku_sweep.h` | Map the same 34 logical keys onto the Cornix 50-position and Sweep 34-position transforms |
+| `config/includes/miryoku_34_thumb_combos.dtsi` | Shared standard Miryoku two-thumb chords |
 | `config/includes/miryoku_keys_generated.h` | **Generated** layer contents from `vial/cornix-miryoku-qwerty.vil` - do not edit by hand |
-| `scripts/gen_zmk_keys.py` | `.vil` -> `MIRYOKU_LAYER_*` macros, so the ZMK build carries the Vial layout |
-| `scripts/build-local.sh` | Local west build of all five artifacts (halves get `-DSHIELD=cornix_indicator`) |
+| `scripts/gen_zmk_keys.py` | `.vil` -> `MIRYOKU_LAYER_*` macros, so both ZMK builds carry the Vial layout |
+| `scripts/build-local.sh` | Local west build of all seven artifacts (Cornix halves get `-DSHIELD=cornix_indicator`) |
 | `scripts/flash-uf2-raw.sh` | Flash a UF2 when macOS mounts the bootloader volume read-only |
 | `scripts/prepare-rollback.sh` | Collects the stock RMK UF2s + current `.vil` into a rollback folder |
 | `FLASHING.md` | Step-by-step flashing / recovery guide for both halves |
 | `config/west.yml` | Pulls in ZMK main, the Cornix board module, and miryoku_zmk |
 | `config/cornix.conf` | Kconfig for the halves - enables `CONFIG_ZMK_POINTING` so the MOUSE layer's `&mmv`/`&msc`/`&mkp` behaviors exist |
 | `config/cornix_dongle_adapter.conf` | Same for the dongle build (the dongle is the central that sends the mouse reports) |
-| `build.yaml` | Artifacts: left, right, dongle-left, dongle, settings-reset |
+| `build.yaml` | Artifacts: Cornix left/right/dongle-left/dongle/reset and Sweep left/right |
 | `firmware/` | Prebuilt UF2s tracked in git (+ `SHA256SUMS`, provenance in `firmware/README.md`) |
 | `config/cornix.conf` | Kconfig: pointing + ZMK Studio |
 
 ## Mapping notes
+
+### Shared 34-key ZMK layout (two thumbs per side)
+
+The ZMK build uses Miryoku's standard **34/Ferris** mapping on both boards.
+The Cornix's inner-left thumb and outer-right thumb are disabled, leaving the
+same physical roles as a Sweep:
+
+```
+left:   Space / NAV    Tab / MOUSE       right:   Enter / SYM    Backspace / NUM
+          +                    +                         +                  +
+ chord: Esc / MEDIA (tap / hold)         chord: Delete / FUN (tap / hold)
+```
+
+Press each pair together within **200 ms**. A quick chord taps Esc/Delete;
+holding it opens MEDIA/FUN. The layer-specific Miryoku chords are included too:
+`.` on NUM, `(` on SYM, Application on FUN, Delete on NAV, middle-click on
+BUTTON/MOUSE, and Mute on MEDIA. Suitable keycaps/thumb positioning are needed
+to press a pair comfortably.
+
+The `.vil` files intentionally retain the three physical thumb keys for the
+stock RMK/Vial firmware, which cannot implement these ZMK combos. Cornix-only
+extras (encoders, palm keys, screenshot/Option-Z keys and LED indicators) do
+not exist on the Sweep; all keys in the shared 34-key core are identical.
 
 ![Cornix key geometry without legends](images/cornix-board.png)
 
@@ -104,9 +131,9 @@ compiled in with `CONFIG_ZMK_POINTING=y` - `config/cornix.conf` and
 `config/cornix_dongle_adapter.conf` enable it. Without them the layer is dead.
 
 Speed is a first-class setting in ZMK (`zmk,behavior-input-two-axis`): the
-`&mmv` timing override at the end of `config/cornix.keymap`, plus the
+`&mmv` timing override at the end of `config/includes/miryoku.keymap`, plus the
 `ZMK_POINTING_DEFAULT_MOVE_VAL` ceiling (2400 px/s, defined at the top of the
-same file because the binding parameter *is* the max speed):
+same shared file because the binding parameter *is* the max speed):
 
 | Property | ZMK default | Miryoku | Shipped here |
 |---|---|---|---|
@@ -117,7 +144,7 @@ same file because the binding parameter *is* the max speed):
 
 Max speed is the *binding value*: `MOVE_UP` expands to
 `MOVE_Y(-ZMK_POINTING_DEFAULT_MOVE_VAL)`, so the ceiling comes from that macro
-at the top of `config/cornix.keymap`. ZMK's own default is **600 px/s** and that
+at the top of `config/includes/miryoku.keymap`. ZMK's own default is **600 px/s** and that
 is what the earlier builds actually ran - the 1250 in old notes came from
 `miryoku_zmk`, which `config/west.yml` no longer pulls in. 600 px/s is ~4x
 slower than a real mouse, so pointing felt sluggish no matter what the `&mmv`
@@ -166,7 +193,7 @@ Caveats, and why it is not a full Vial replacement:
 ## Home-row mods: "timeless" configuration
 
 The ZMK build uses urob's *Timeless Home Row Mods* instead of a plain 200 ms
-timer — `hml`/`hmr` in `config/cornix.keymap`:
+timer — `hml`/`hmr` in `config/includes/miryoku.keymap`:
 
 | Property | Value | Effect |
 |---|---|---|
@@ -193,8 +220,8 @@ These are the things the stock RMK firmware did that ZMK does not do by default.
 All three are wired up now:
 
 **Encoders** — ZMK needs `sensor-bindings` on *every* keymap layer, which is why
-including Miryoku's own `keymap` node left them dead. `config/cornix.keymap` owns
-the keymap node and gives each layer:
+including Miryoku's own `keymap` node left them dead. The shared keymap gives
+every layer the following through the Cornix wrapper:
 
 ```c
 sensor-bindings = <&inc_dec_kp C_VOL_DN C_VOL_UP>, <&enc_scroll SCRL_UP SCRL_DOWN>;
@@ -231,8 +258,10 @@ use the LEDs; there is no per-half percentage in the host UI or in ZMK Studio.
 
 **Bluetooth** — the `.vil`'s `USER00`–`USER02` on the FUN outer column were the
 RMK custom keycodes for Bluetooth slots. The generator now maps them to ZMK's
-real behaviours (`&bt BT_SEL 0/1/2`), so profile switching works again; `&out
-OUT_USB/OUT_BLE` and `&bt BT_CLR` can be added anywhere you like.
+real behaviours (`&bt BT_SEL 0/1/2`), so profile switching works again on the
+Cornix; `&out OUT_USB/OUT_BLE` and `&bt BT_CLR` can be added anywhere you like.
+Those outer-column cells are outside the shared 34-key core, so they are not
+present on the Sweep.
 
 ## Build locally (no GitHub Actions)
 
@@ -243,8 +272,9 @@ workspace (`$ZMK_WORKSPACE`, default `~/zmk-cornix-ws`), syncs `config/` into it
 
 ```bash
 ./scripts/build-local.sh                # left + right
-./scripts/build-local.sh all            # left right ph_left dongle reset
+./scripts/build-local.sh all            # all Cornix and Sweep targets
 ./scripts/build-local.sh dongle         # one target
+./scripts/build-local.sh sweep_left sweep_right  # nice!nano Ferris Sweep/Cradio
 PRISTINE=1 ./scripts/build-local.sh all # clean rebuild
 ```
 
@@ -252,7 +282,7 @@ Output: `~/zmk-cornix-ws/build/<target>/zephyr/zmk.uf2`.
 
 ### One-time toolchain setup (macOS, Apple Silicon)
 
-Verified working on macOS 27.3 / arm64 (all five artifacts build, see sizes below).
+Verified working on macOS 27.3 / arm64 (Cornix and Sweep central builds; see sizes below).
 
 ```bash
 # 1. host deps for Zephyr 4.1
@@ -285,8 +315,9 @@ Notes:
 - The SDK bundle on its own is only the setup script; the arm toolchain is a
   separate 94 MB download (step 3). Never run `setup.sh` without arguments - it
   goes interactive and appears to hang.
-- Verified artifact sizes: left 269 KB flash / 74 KB RAM, right & ph_left 192 KB /
-  38 KB, dongle 273 KB / 82 KB, settings_reset 58 KB.
+- Verified central sizes after the 34-key change: Cornix left 268 KB flash / 74 KB
+  RAM; Sweep left 268 KB flash / 74 KB RAM. Earlier peripheral sizes: right &
+  ph_left 192 KB / 38 KB, dongle 273 KB / 82 KB, settings_reset 58 KB.
 - The dongle build disables the display (`config/cornix_dongle_adapter.conf`):
   the adapter shield sets `CONFIG_ZMK_DISPLAY=y` but the panel lives on the
   optional `cornix_dongle_eyelash` shield, so without that overlay the build dies in

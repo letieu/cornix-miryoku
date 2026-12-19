@@ -1,0 +1,26 @@
+// Canonical Miryoku 34/Ferris thumb chords. Press the two thumbs together to
+// emulate the missing tertiary thumb; hold the chord for its layer.
+// THUMB_LEFT and THUMB_RIGHT are physical positions supplied by the board.
+
+#define MIRYOKU_THUMB_COMBO(NAME, LAYER, POSITIONS, BINDING) \
+  NAME { \
+    layers = <LAYER>; \
+    key-positions = <POSITIONS>; \
+    bindings = <BINDING>; \
+    timeout-ms = <200>; \
+  };
+
+MIRYOKU_THUMB_COMBO(thumb_base_left,   0, THUMB_LEFT,  &lt 6 ESC)
+MIRYOKU_THUMB_COMBO(thumb_base_right,  0, THUMB_RIGHT, &lt 9 DEL)
+MIRYOKU_THUMB_COMBO(thumb_extra_left,  1, THUMB_LEFT,  &lt 6 ESC)
+MIRYOKU_THUMB_COMBO(thumb_extra_right, 1, THUMB_RIGHT, &lt 9 DEL)
+MIRYOKU_THUMB_COMBO(thumb_button_left, 3, THUMB_LEFT,  &mkp MB3)
+MIRYOKU_THUMB_COMBO(thumb_button_right,3, THUMB_RIGHT, &mkp MB3)
+MIRYOKU_THUMB_COMBO(thumb_nav_right,   4, THUMB_RIGHT, &kp DEL)
+MIRYOKU_THUMB_COMBO(thumb_mouse_right, 5, THUMB_RIGHT, &mkp MB3)
+MIRYOKU_THUMB_COMBO(thumb_media_right, 6, THUMB_RIGHT, &kp C_MUTE)
+MIRYOKU_THUMB_COMBO(thumb_num_left,    7, THUMB_LEFT,  &kp DOT)
+MIRYOKU_THUMB_COMBO(thumb_sym_left,    8, THUMB_LEFT,  &kp LPAR)
+MIRYOKU_THUMB_COMBO(thumb_fun_left,    9, THUMB_LEFT,  &kp K_APP)
+
+#undef MIRYOKU_THUMB_COMBO

@@ -1,0 +1,3 @@
+// Ferris Sweep / Cradio: same 34 logical keys and behaviors as the Cornix.
+#include "includes/miryoku_sweep.h"
+#include "includes/miryoku.keymap"

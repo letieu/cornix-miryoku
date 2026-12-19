@@ -1,13 +1,13 @@
-# AGENTS.md — Cornix Miryoku keymap workspace
+# AGENTS.md — Cornix + Sweep Miryoku keymap workspace
 
-This repo holds the user's **Miryoku layout for a Cornix keyboard** in two forms:
+This repo holds the user's **Miryoku layout for Cornix and Sweep keyboards** in two forms:
 
 | Path | What |
 |---|---|
-| `vial/` | `.vil` layout files for the stock **RMK + Vial** firmware — this is what the user actually runs. **No flashing, ever** (see below). |
-| `config/`, `build.yaml`, `.github/` | ZMK build of the same layout (alternative path, needs a one-time UF2 flash). |
+| `vial/` | Three-thumb `.vil` layout files for the stock **RMK + Vial** firmware. **No flashing** to change an RMK keymap (see below). |
+| `config/`, `build.yaml`, `.github/` | Shared 34-key ZMK build for Cornix and Ferris Sweep/Cradio (alternative path, needs a one-time UF2 flash). |
 
-The keyboard's firmware is RMK with Vial enabled (`vendorId 0x4C4B`,
+The Cornix's stock firmware is RMK with Vial enabled (`vendorId 0x4C4B`,
 `productId 0x4643`, 8×7 matrix grid, **10 layers**). Vial talks to it **over USB
 only** — Bluetooth can never write a keymap or receive a firmware flash. Never
 suggest flashing as a way to change a keymap.
@@ -34,6 +34,11 @@ changes) and the human docs in `README.md`, `vial/README.md`.
   quick-tap 175, require-prior-idle 150, positional lists per hand,
   `hold-trigger-on-release`). RMK cannot do positional hold-taps, so the two
   firmwares differ here by design.
+- **ZMK uses two thumbs per side**, matching upstream Miryoku's 34/Ferris
+  mapping: Space/NAV + Tab/MOUSE on the left, Enter/SYM + Backspace/NUM on the
+  right. Chord each pair for Esc/MEDIA and Delete/FUN respectively (200 ms
+  combo term). The `.vil` files deliberately keep all three physical thumbs
+  because RMK cannot implement these ZMK combos.
 - Encoder push buttons stay `KC_MUTE` / `KC_BTN3`.
 - The user's own hand edits live in `USER_PATCHES` in the generator: screenshot
   `SGUI(KC_4)` and `LALT(KC_Z)` on the left outer column/palm, `CW_TOGG` and the
@@ -93,7 +98,7 @@ changes) and the human docs in `README.md`, `vial/README.md`.
   regenerate. `--vil <file> -o <header>` switches alphas.
 - ZMK has no equivalent for RMK's `KC_ACL*` and `USERnn`, so those become
   `&none`; mouse speed is `ZMK_POINTING_DEFAULT_MOVE_VAL` (**2400 px/s**, defined
-  at the top of `config/cornix.keymap` - ZMK's default 600 was what made the
+  at the top of `config/includes/miryoku.keymap` - ZMK's default 600 was what made the
   pointer feel sluggish) plus the `&mmv` override in the same file (exponent 1,
   200 ms ramp, 8 ms reports). Scroll is `ZMK_POINTING_DEFAULT_SCRL_VAL` (**40**).
   Both macros are **rates**, not steps: `&msc` emits `SCRL_VAL * 16 / 1000`
@@ -102,10 +107,16 @@ changes) and the human docs in `README.md`, `vial/README.md`.
   complaint. `&msc` also gets `acceleration-exponent = 0` + `delay-ms = 0` so the
   first tick already carries a notch; do not put a ramp on the wheel, it
   swallows taps.
-- `config/cornix.keymap` owns the `keymap` node itself (no `miryoku.dtsi`): the
-  layers come from `scripts/gen_zmk_keys.py` and each layer carries
-  `sensor-bindings`, which Miryoku's node cannot provide - without it the rotary
-  encoders do nothing. Encoders: left = volume, right = `&msc` wheel.
+- `config/includes/miryoku.keymap` owns the shared `keymap` node itself (no
+  `miryoku.dtsi`): layers come from `scripts/gen_zmk_keys.py`.
+  `config/cornix.keymap` and `config/cradio.keymap` are thin board wrappers;
+  the Cornix wrapper adds `sensor-bindings` to every layer (left = volume,
+  right = `&msc` wheel). `miryoku_cornix.h` and `miryoku_sweep.h` select the
+  same K33/K34/K35/K36 thumbs on their respective physical transforms.
+- Standard Miryoku 34-key thumb chords live in
+  `config/includes/miryoku_34_thumb_combos.dtsi` and are included by the shared
+  keymap. Keep them layer-specific (not just BASE): NUM `.`, SYM `(`, FUN
+  Application, NAV Delete, BUTTON/MOUSE middle click, MEDIA Mute.
 - LEDs: two WS2812 per half on SPI3 behind `EXT_POWER`. They are **indicators**,
   not underglow: the halves are built with `-DSHIELD=cornix_indicator` and the
   `zmk-rgbled-widget` module (battery + split connection, power rail switches off
@@ -113,11 +124,12 @@ changes) and the human docs in `README.md`, `vial/README.md`.
   just paints all LEDs red, which means nothing. Earlier hand-rolled
   `config/cornix_*.conf`/`.overlay` LED files were removed for this reason.
 - Bluetooth: the `.vil`'s `USER00`-`USER02` are RMK custom keycodes; the generator
-  maps them to `&bt BT_SEL 0/1/2` so profile switching works on ZMK.
+  maps them to `&bt BT_SEL 0/1/2` so profile switching works on Cornix ZMK;
+  those outer-column keys are outside the shared 34-key Sweep core.
 - Combos: `J+K` = `[`, `K+L` = `]` for neovim, base layer only, in the
-  `combos` node of `config/cornix.keymap` (positions 19/20/21, 30 ms
-  `timeout-ms`, `require-prior-idle-ms` 80 so fast typing bypasses the combo with
-  no added latency instead of buffering j/k/l). **ZMK only** - RMK does not
+  `combos` node of `config/includes/miryoku.keymap` (Cornix positions 19/20/21,
+  Sweep 16/17/18, 30 ms `timeout-ms`, `require-prior-idle-ms` 80 so fast typing
+  bypasses the combo with no added latency instead of buffering j/k/l). **ZMK only** - RMK does not
   implement Vial combo get/set, so there is nothing to put in the `.vil`.
 - Split roles: the **left half is the central** and holds keymap + transform, so
   a mapping change only needs the left half reflashed. The dongle build is the

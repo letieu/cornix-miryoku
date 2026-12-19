@@ -1,11 +1,10 @@
 #!/usr/bin/env python3
 """Generate ZMK layer macros from a Vial .vil export.
 
-The ZMK build (config/cornix.keymap) uses miryoku_zmk, whose layers come from
-MIRYOKU_ALTERNATIVES_* macros in the module. miryoku_layer_selection.h honours
-MIRYOKU_LAYER_<NAME> if it is already defined, so this script writes those
-defines from the .vil the user actually runs - mod swaps, hand edits, mouse and
-scroll tweaks all carry over, and there is no second place to keep in sync.
+The shared ZMK keymap (config/includes/miryoku.keymap) uses the
+MIRYOKU_LAYER_<NAME> macros written by this script. They come from the .vil the
+user actually runs - mod swaps, hand edits, mouse and scroll tweaks all carry
+over to both Cornix and Sweep, and there is no second place to keep in sync.
 
     python3 scripts/gen_zmk_keys.py                        # qwerty
     python3 scripts/gen_zmk_keys.py --vil vial/cornix-miryoku-colemakdh.vil \
