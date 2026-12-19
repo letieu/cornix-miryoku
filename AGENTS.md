@@ -18,10 +18,10 @@ config and require a rebuild + USB flash.
   outermost thumb keys (41 and 46) are `&none`.
 - **Esc is a direct tap** on the left center thumb (Vim user), and there are
   **no same-hand thumb chords**.
-  - Left center pair (outer→center): `Space / NAV`, `Esc / MOUSE`
+  - Left center pair (outer→center): `Esc / MOUSE`, `Space / NAV`
   - Right center pair: `Enter / SYM`, `Backspace / NUM`
 - **Tab = hold NAV (`Space`) + `I`**. Do not use `Ctrl+I` (Vim jump list).
-  MOUSE is tap Esc / hold on the center left thumb; on NAV the right
+  MOUSE is tap Esc / hold on the outer left thumb; on NAV the right
   home-row pinkie is tap Delete / hold FUN.
 - The other displaced functions stay on free layer keys: MOUSE right pinkie =
   middle-click, NUM left bottom-pinkie (`Z` spot)

@@ -34,7 +34,7 @@ row3 palms (3,0..2) + thumbs (3,3..5)   row7 thumbs (7,3..5) + palms (7,0..2)
 Shared 34-key core uses two thumb keys per side (K-order `K32,K33` left;
 `K35,K36` right). On Cornix they map to the **center four**:
 
-- left thumbs active: `(3,4)` = K32 Space/NAV, `(3,5)` = K33 Esc/MOUSE
+- left thumbs active: `(3,4)` = K32 Esc/MOUSE, `(3,5)` = K33 Space/NAV
 - right thumbs active: `(7,5)` = K35 Enter/SYM, `(7,4)` = K36 Backspace/NUM
 - disabled (`&none`): `(3,3)` and `(7,3)` — the two outermost thumb keys
 
@@ -52,8 +52,8 @@ Right mirrored: col1 pinkie (outermost active), 2 ring, 3 middle, 4 index,
     ·  Q  W  E  R  T     Y  U  I  O  P  ·
     · ⌃A ⌥S ⌘D ⇧F G     H ⇧J ⌘K ⌥L ⌃' ·
     · Z ⌥X C V B    N M , ⌥(.) / ·
-      ⌥Z BAT LINK  off  Spc  Esc    Enter Bksp off    · · ·
+      ⌥Z BAT LINK  off  Esc  Spc    Enter Bksp off    · · ·
 ```
 
-(Left thumb `Space/NAV` is `(3,4)` and `Esc/MOUSE` is `(3,5)`; `(3,3)` off. Right `Enter`
+(Left thumb `Esc/MOUSE` is `(3,4)` and `Space/NAV` is `(3,5)`; `(3,3)` off. Right `Enter`
 `(7,5)`, `Bksp` `(7,4)`, `(7,3)` off. `Space/NAV + I` = Tab; `Space/NAV` + right pinkie = Del tap / FUN hold; hold `Esc` thumb = MOUSE.)
