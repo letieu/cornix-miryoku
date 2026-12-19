@@ -31,7 +31,7 @@ built `.uf2` files.
 - **Cornix center four thumbs only**: positions 42/43 = Esc/Space (outer then
   inner of the two active left thumbs), 44/45 = Enter/Backspace; positions 41
   and 46 are `&none`. The two outer thumb keys are disabled.
-- Thumb functions: `Esc` tap / `MEDIA` hold; `Space` tap / `NAV` hold;
+- Thumb functions: `Esc` plain; `Space` tap / `NAV` hold;
   `Enter` tap / `SYM` hold; `Bksp` tap / `NUM` hold. **No same-hand thumb chords.**
 - **Tab = hold NAV (`Space`) + `I`**. Never map Ctrl+I as Tab (Vim jump list).
 - On NAV, the left top-inner key is hold-only `&mo 5` for MOUSE; right home-row
@@ -39,9 +39,9 @@ built `.uf2` files.
 - Composite/hand edits: BASE `(0,0)=SGUI(KC_4)` screenshot, `(3,0)=LALT(KC_Z)`;
   NAV/MOUSE left inner-index `(1,5)`/`(2,5)` = `LGUI(KC_LBRC/RBRC)` back/forward;
   MOUSE top row right = `LCTL(KC_LEFT/UP/DOWN/RIGHT)` and scroll direction
-  flipped; MEDIA RGB slots `&none`; FUN outer-left = `&bt BT_SEL 0/1/2`; left
+  flipped; FUN outer-left = `&bt BT_SEL 0/1/2`; left
   palm = `&ind_bat` / `&ind_con`. Relocated thumb functions: NAV `(5,1)` Del/FUN,
-  MOUSE `(5,1)` `&mkp MB3`, MEDIA right top-inner `(4,5)` = Mute, NUM/SYM left
+  MOUSE `(5,1)` `&mkp MB3`, NUM/SYM left
   bottom-pinkie `(2,1)` (`Z` spot) = Minus/Underscore (opposite hand from the
   layer thumb;
   `` ` ``/`~` at the Y spot). (No dedicated FUN Tab; Tab is NAV+I.)
@@ -59,9 +59,8 @@ built `.uf2` files.
 ## Workflow for edits
 
 1. Edit the relevant `config/includes/` or wrapper file. Keep layer numbers
-   unchanged: `0 BASE, 1 EXTRA, 2 TAP, 3 BUTTON, 4 NAV, 5 MOUSE, 6 MEDIA,
-   7 NUM, 8 SYM, 9 FUN`.
-2. If the logical 34-key core changed, update both `miryoku_cornix.h` and
+   unchanged: `0 BASE, 1 EXTRA, 2 TAP, 3 NAV, 4 MOUSE, 5 NUM, 6 SYM, 7 FUN` (no BUTTON/MEDIA layers; `Z`/`/`/`Esc` plain).
+ 2. If the logical 34-key core changed, update both `miryoku_cornix.h` and
    `miryoku_sweep.h` as needed; Cornix active thumb positions are 42–45.
 3. Rebuild both central targets:
    `source ~/.venvs/zmk/bin/activate && ./scripts/build-local.sh left sweep_left`

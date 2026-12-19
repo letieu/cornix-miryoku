@@ -73,7 +73,7 @@ Settings** in Studio to return to the compiled keymap.
 - Hold **Space (NAV)** + **I** → Tab.
 - Hold **Space (NAV)** + left top-inner key → MOUSE layer.
 - Hold **Space (NAV)** + right home-row pinkie → Delete (hold → FUN).
-- Hold **Esc** → MEDIA; hold **Enter** → SYM; hold **Backspace** → NUM.
+- Hold **Enter** → SYM; hold **Backspace** → NUM.
 
 ## If something goes wrong
 

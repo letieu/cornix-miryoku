@@ -100,11 +100,6 @@
       bindings = <U_EXPAND(MIRYOKU_MAPPING, MIRYOKU_LAYER_TAP)>;
       SENSOR_BINDINGS
     };
-    button {
-      display-name = "BUTTON";
-      bindings = <U_EXPAND(MIRYOKU_MAPPING, MIRYOKU_LAYER_BUTTON)>;
-      SENSOR_BINDINGS
-    };
     nav {
       display-name = "NAV";
       bindings = <U_EXPAND(MIRYOKU_MAPPING, MIRYOKU_LAYER_NAV)>;
@@ -113,11 +108,6 @@
     mouse {
       display-name = "MOUSE";
       bindings = <U_EXPAND(MIRYOKU_MAPPING, MIRYOKU_LAYER_MOUSE)>;
-      SENSOR_BINDINGS
-    };
-    media {
-      display-name = "MEDIA";
-      bindings = <U_EXPAND(MIRYOKU_MAPPING, MIRYOKU_LAYER_MEDIA)>;
       SENSOR_BINDINGS
     };
     num {

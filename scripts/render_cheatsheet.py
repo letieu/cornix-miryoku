@@ -11,7 +11,7 @@ ROOT=Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT/'scripts'))
 import render_board as rb
 
-W,H=3400,3838
+W,H=3400,3118
 OUTER=70
 GAP_X=60
 ROWS_GAP=32
@@ -29,12 +29,12 @@ CASE_TOP='#343B49'
 CASE_BOTTOM='#202531'
 LEGEND_DIM='#7B8494'
 
-LAYER_NAMES=['BASE','EXTRA','TAP','BUTTON','NAV','MOUSE','MEDIA','NUM','SYM','FUN']
-LAYER_SHORT={'BASE':'BASE','EXTRA':'EXTRA','TAP':'TAP','BUTTON':'BTN','NAV':'NAV','MOUSE':'MOUSE','MEDIA':'MEDIA','NUM':'NUM','SYM':'SYM','FUN':'FUN'}
-LAYER_BADGE={'BASE':'BASE','EXTRA':'EXTRA','TAP':'TAP','BUTTON':'BUTTON','NAV':'NAV','MOUSE':'MOUSE','MEDIA':'MEDIA','NUM':'NUM','SYM':'SYM','FUN':'FUN'}
+LAYER_NAMES=['BASE','EXTRA','TAP','NAV','MOUSE','NUM','SYM','FUN']
+LAYER_SHORT={'BASE':'BASE','EXTRA':'EXTRA','TAP':'TAP','NAV':'NAV','MOUSE':'MOUSE','NUM':'NUM','SYM':'SYM','FUN':'FUN'}
+LAYER_BADGE={'BASE':'BASE','EXTRA':'EXTRA','TAP':'TAP','NAV':'NAV','MOUSE':'MOUSE','NUM':'NUM','SYM':'SYM','FUN':'FUN'}
 COLORS={
- 'BASE':'#4F46E5','EXTRA':'#64748B','TAP':'#0D9488','BUTTON':'#475569',
- 'NAV':'#2563EB','MOUSE':'#0891B2','MEDIA':'#7C3AED','NUM':'#D97706',
+ 'BASE':'#4F46E5','EXTRA':'#64748B','TAP':'#0D9488',
+ 'NAV':'#2563EB','MOUSE':'#0891B2','NUM':'#D97706',
  'SYM':'#059669','FUN':'#E11D48',
 }
 MOD_BADGE={'LCTL':'CTRL','LALT':'ALT','LGUI':'CMD','LSFT':'SHIFT','RCTL':'CTRL','RALT':'ALT','RGUI':'CMD','RSFT':'SHIFT'}
@@ -165,7 +165,6 @@ DISABLED_THUMBS={(3,3),(7,3)}
 MOVED={
  'NAV':{(0,5),(4,3),(5,1)},
  'MOUSE':{(5,1)},
- 'MEDIA':{(4,5)},
  'NUM':{(2,1)},
  'SYM':{(2,1)},
 }
@@ -176,9 +175,6 @@ PANELS=[
  ('NUM','hold Backspace'),
  ('SYM','hold Enter'),
  ('FUN','hold Space, then hold the right pinkie key'),
- ('MEDIA','hold Esc'),
- ('BUTTON','hold Z or / on BASE'),
- ('TAP','flat tap layer · layer 2'),
 ]
 
 DEFS='''<defs>
@@ -300,7 +296,7 @@ def guide_card(x,y,w,h):
     out.append(f'<text x="{x+340}" y="{y+55}" class="psub">two thumbs per side · no thumb chords · Esc is one direct tap</text>')
     # left: hold map
     out.append(f'<text x="{x0}" y="{y+140}" class="gh">Hold a thumb for its layer</text>')
-    boxes=[('Esc','MEDIA','#7C3AED'),('Space','NAV','#2563EB'),('Enter','SYM','#059669'),('Bksp','NUM','#D97706')]
+    boxes=[('Esc','direct','#64748B'),('Space','NAV','#2563EB'),('Enter','SYM','#059669'),('Bksp','NUM','#D97706')]
     bw,bh=322,70
     for i,(key,lay,col) in enumerate(boxes):
         bx=x0+(i%2)*(bw+22); by=y+166+(i//2)*(bh+18)

@@ -1,7 +1,7 @@
 // 34-key Miryoku mapping for the Cornix
 // (ZMK module: hitsmaxft/zmk-keyboard-cornix, boards jzf/cornix_*)
 //
-// Comfortable Esc-first layout: Esc/MEDIA + Space/NAV sit on the two center
+// Comfortable Esc-first layout: Esc + Space/NAV sit on the two center
 // left thumbs, Enter/SYM + Backspace/NUM on the two center right thumbs.
 // The outermost thumb key on each half is disabled. Tab = hold NAV + I;
 // MOUSE is held from the NAV top-inner key. There are no thumb chords.

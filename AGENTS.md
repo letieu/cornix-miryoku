@@ -18,18 +18,18 @@ config and require a rebuild + USB flash.
   outermost thumb keys (41 and 46) are `&none`.
 - **Esc is a direct tap** on the left center thumb (Vim user), and there are
   **no same-hand thumb chords**.
-  - Left center pair: `Esc / MEDIA`, `Space / NAV`
+  - Left center pair: `Esc`, `Space / NAV`
   - Right center pair: `Enter / SYM`, `Backspace / NUM`
 - **Tab = hold NAV (`Space`) + `I`**. Do not use `Ctrl+I` (Vim jump list).
   On NAV, the left top-inner key is hold-only `&mo 5` for MOUSE; the right
   home-row pinkie is tap Delete / hold FUN.
 - The other displaced functions stay on free layer keys: MOUSE right pinkie =
-  middle-click, MEDIA right top-inner = Mute, NUM left bottom-pinkie (`Z` spot)
+  middle-click, NUM left bottom-pinkie (`Z` spot)
   = Minus, SYM left bottom-pinkie = Underscore (pressed with the opposite hand
   from the layer thumb; `` ` ``/`~` sit at the Y spot).
 - **QWERTY** base layer is the default, with the shared 34-key header in
   `config/includes/miryoku_keys.h`. Keep layer numbering:
-  `0 BASE, 1 EXTRA, 2 TAP, 3 BUTTON, 4 NAV, 5 MOUSE, 6 MEDIA, 7 NUM, 8 SYM, 9 FUN`.
+  `0 BASE, 1 EXTRA, 2 TAP, 3 NAV, 4 MOUSE, 5 NUM, 6 SYM, 7 FUN` (no BUTTON/MEDIA layers; `Z`/`/` plain, `Esc` plain).
 - **Empty main columns on Cornix are the outermost ones** (col 0 each half).
   Do not move the holes toward the center.
 - **Cmd and Ctrl are swapped**: left home row Ctrl/Alt/Cmd/Shift, right mirrored.
@@ -46,7 +46,7 @@ config and require a rebuild + USB flash.
 - Keep the hand edits: `SGUI(KC_4)` top-left outer, `LALT(KC_Z)` outer-left palm,
   NAV/MOUSE `LGUI(KC_LBRC/RBRC)` back/forward on left inner-index cells, MOUSE
   top row macOS window keys `LCTL(KC_LEFT/UP/DOWN/RIGHT)`, flipped scroll
-  direction, MEDIA RGB slots blanked, FUN `USER00`–`USER02` → Bluetooth
+  direction, FUN `USER00`–`USER02` → Bluetooth
   profiles, LED indicators `BAT` / `LINK`.
 
 ## Files and rules

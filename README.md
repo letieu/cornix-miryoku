@@ -16,7 +16,7 @@ and the Cornix mapping: `python3 scripts/render_cheatsheet.py`.*
 
 | Key | Tap | Hold |
 |---|---|---|
-| Left center thumb 1 | **Esc** | **MEDIA** |
+| Left center thumb 1 | **Esc** | — (plain key) |
 | Left center thumb 2 | **Space** | **NAV** |
 | Right center thumb 1 | **Enter** | **SYM** |
 | Right center thumb 2 | **Backspace** | **NUM** |
@@ -41,10 +41,8 @@ Hold **Space** (`NAV`) and press:
 |---|---|---|
 | BASE | top-left outer key | `⌘⇧4` screenshot |
 | BASE | outer-left palm | `⌥Z` |
-| BASE | `Z` / `/` hold | **BUTTON** layer |
 | NAV + MOUSE | left inner-index home/bottom | `⌘[` back / `⌘]` forward |
 | MOUSE | right home-row pinkie | middle-click (`M3`) |
-| MEDIA | right top-inner key | Mute |
 | NUM | left bottom-pinkie key (the `Z` spot) | Minus |
 | SYM | left bottom-pinkie key (the `Z` spot) | Underscore |
 | NUM / SYM | Y key (top row, innermost right) | `` ` `` / `~` |
@@ -81,7 +79,7 @@ Base-layer combos for Neovim: **J+K = `[`** and **K+L = `]`**.
 Both boards use **3×5 columns per hand + 2 thumb keys per side**:
 
 ```
-left:  Esc / MEDIA    Space / NAV      right:  Enter / SYM    Backspace / NUM
+left:  Esc            Space / NAV      right:  Enter / SYM    Backspace / NUM
 ```
 
 - Cornix: the two **center** thumb keys on each hand are active (positions 42–45);
